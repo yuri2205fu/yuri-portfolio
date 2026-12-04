@@ -918,7 +918,7 @@ const WORKS = [
   "categories": [
    "LP"
   ],
-  "img": "shared/thumbs/images_work01.webp",
+  "img": "shared/thumbs/even-fukubox-2026_pc.jpg",
   "desc": "福袋キャンペーンLPのデザイン・実装（オープニング演出・福引き・Shopify埋め込み対応）",
   "lp": {
    "url": "https://yuri2205fu.github.io/yuri-portfolio/works/even-fukubox-2026/",
