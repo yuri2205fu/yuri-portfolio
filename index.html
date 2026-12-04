@@ -555,7 +555,8 @@ const SHELVES = [
   const vidOf = w => { const v = (w.reels && w.reels[0]) || w.thumbVideo || null; return v && LITE.has(w.id) ? { ...v, src: `shared/media/list/${w.id}.mp4` } : v; };
   // LP の棚は、LP の先頭部分の画面（shared/thumbs/lp-fv/<id>.jpg）をサムネイルにする（修正点シート No.15）
   // 先頭が文字だけの 2 件（kolepa-2026ss-visual・kawarime-wool-summer）は、何の LP か分かりにくいので元のサムネイルのまま
-  const LPFV = new Set(["bogey-lounge-26aw-lookbook","even-exclusive-items","even-fukubox-2026","even-golfwear-for-town","even-payment-methods-info","even-summer-functional-wear","flog-golf-club-caddy-bag","foriio-moncheri-rakuten-lp","kawarime-little-mountain-setup","kawarime-my-way-mountain","kawarime-stylist-collab-vol2","kawarime-yamagoya-items","kolepa-26aw-lookbook","kolepa-26ss-lookbook","kolepa-nameplate-campaign","kolepa-sunglasses-collection","mizuno-even-glove-vol2","naturock-even-bracelet","talking-with-our-japan-director"]);
+  // 福BOX（even-fukubox-2026）は PC 幅で撮った LP の上部（data の img）を使う（ユーザー決定 2026-12-04）
+  const LPFV = new Set(["bogey-lounge-26aw-lookbook","even-exclusive-items","even-golfwear-for-town","even-payment-methods-info","even-summer-functional-wear","flog-golf-club-caddy-bag","foriio-moncheri-rakuten-lp","kawarime-little-mountain-setup","kawarime-my-way-mountain","kawarime-stylist-collab-vol2","kawarime-yamagoya-items","kolepa-26aw-lookbook","kolepa-26ss-lookbook","kolepa-nameplate-campaign","kolepa-sunglasses-collection","mizuno-even-glove-vol2","naturock-even-bracelet","talking-with-our-japan-director"]);
   // 何点かをまとめた作品には「View all →」を添える（ユーザー指示 2026-12-04）
   const VIEWALL = new Set(["foriio-ad-creative", "foriio-campaign", "foriio-sale", "foriio-topics", "foriio-shooting"]);
   const PIN = V4.pin;   // クーポンチラシ 3 番目、おうち時間 LP 2 番目、リトルマウンテン 3 番目（ユーザー指示 2026-12-04）
