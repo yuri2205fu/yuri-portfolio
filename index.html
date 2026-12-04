@@ -3,75 +3,948 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YURI — CREATIVE DIRECTOR Portfolio</title>
-<meta name="description" content="Creative Director portfolio — LP, banners, ads, Instagram, site renewal.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F0EFE4">
+<title>Yuri Fujimoto — Creative Director</title>
+<meta name="description" content="EC ブランドの LP・リール広告・サイト改修を、構成と台本づくりから公開後の数値改善まで。Yuri Fujimoto のポートフォリオ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* v4：DESIGN.md の値だけを使う。配色 O（ベージュ地＋赤オレンジ。2026-12-04 決定） */
+:root{
+  --fs-d1:clamp(64px,12vw,200px);--fs-d2:clamp(48px,8vw,128px);--fs-d3:clamp(32px,4.4vw,64px);
+  --fs-h:clamp(20px,1.8vw,24px);--fs-body:16px;--fs-s:13px;--fs-xs:12px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;--s11:192px;
+  --gutter:clamp(16px,3vw,40px);--nav-h:56px;
+  --t-micro:160ms;--t-ui:320ms;--t-panel:600ms;
+  --out:cubic-bezier(.2,.7,.1,1);--inout:cubic-bezier(.7,0,.2,1);
+  --display:"Bricolage Grotesque","Zen Kaku Gothic New",sans-serif;--jp:"Zen Kaku Gothic New",sans-serif;
+  --bg:#F0EFE4;--ink:#1C1B18;--ink-2:#5C5650;--accent:#EF4E42;--on-accent:#FFFFFF;--pink:#EAA2C6;--rule:#1C1B18;--rule-w:1.5px;
+  color-scheme:light;
+}
+@media (max-width:375px){:root{--fs-body:15px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(var(--nav-h) + var(--s4))}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.9 var(--jp);letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.jp{font-family:var(--jp);word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+.label{font:500 var(--fs-xs)/1.6 var(--display);letter-spacing:.02em;color:var(--ink-2);margin-bottom:var(--s3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.sr:focus{z-index:70;left:var(--s3);top:var(--s3);width:auto;height:auto;clip-path:none;background:var(--ink);color:var(--bg);padding:var(--s3) var(--s4);border-radius:999px;font:500 var(--fs-s)/1 var(--jp)}
+
+/* ナビ：地の色の帯を持つ（v3 の透明をやめた） */
+.nav{position:fixed;inset:0 0 auto;z-index:30;height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;padding:0 var(--gutter);background:var(--bg);border-bottom:var(--rule-w) solid var(--rule)}
+.nav .brand{font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em;display:flex;align-items:center;min-height:44px}
+.nav nav{display:flex;gap:var(--s5)}
+.nav nav a{display:flex;align-items:center;min-height:44px;font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em}
+.nav a:hover,.row a:hover .t,.yt-cap a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:var(--rule-w);text-underline-offset:.3em}   /* 小さい文字の赤は 3.11:1 で読めないので、色ではなく赤い下線で示す */
+
+/* ヒーロー：左下に名前と「Creative Director.」、右上に作品の壁（オープニングで作品が飛んできて収まる場所） */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.wall{position:absolute;right:-6vw;top:-12vh;width:46vw;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);transform:rotate(-11deg)}
+.wall img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.wall.cols{align-items:start}.wall .wcol{display:flex;flex-direction:column;gap:var(--s4);will-change:transform}   /* 着地後、列ごとに別の速さで流す */
+.copy{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);bottom:clamp(40px,9vh,96px)}
+.name{font:500 var(--fs-h)/1.4 var(--display);letter-spacing:.02em;margin-bottom:var(--s4)}
+.title{font:800 var(--fs-d1)/.86 var(--display);font-stretch:75%;letter-spacing:-.02em}
+.title .kl{display:block;clip-path:inset(-.4em -.4em 0 -.4em)}
+.title.free .kl{clip-path:none}
+.title .ch{display:inline-block;transform-origin:50% 50%}
+.title .dot{color:var(--accent);transform-origin:50% 78%}
+.lead{margin-top:var(--s5);max-width:28em;font:500 var(--fs-h)/1.6 var(--jp);font-feature-settings:"palt";letter-spacing:.02em}
+.hname{font:600 var(--fs-h)/1.3 var(--display);letter-spacing:.02em}   /* 名前は全部黒（ユーザー決定 2026-12-04）。オレンジは「Creative Director.」の点だけ */
+.lead span{display:block;margin-top:var(--s1);font:400 var(--fs-body)/1.9 var(--jp);letter-spacing:.04em;color:var(--ink-2)}
+/* 768〜1023：壁を大きくして、名前との間に空白を作らない */
+@media (min-width:768px) and (max-width:1023px){.wall{width:84vw;right:-18vw;top:-4vh}}
+/* 375〜767：壁は 3 段だけにして、名前と見出しの上に重ねない */
+@media (max-width:767px){
+  .wall{width:112vw;right:-30vw;top:calc(var(--nav-h) - 6vh);gap:var(--s3)}
+  .wall img:nth-child(n+13){display:none}
+  .copy{bottom:var(--s7)}
+}
+/* オープニング中：ヒーローの本物の壁と文字を幕の上に持ち上げて動かす */
+.hero.op .wall,.hero.op .copy{z-index:55}
+.hero.op .wall{perspective:900px}
+.hero.op .wall img,.hero.op .name,.hero.op .lead{opacity:0}
+.hero.op .title .ch{transform:translateY(110%)}
+
+/* 作品：種別の棚（C）。配色 O：Site & App と Landing Pages は塗りの帯、Reels & Ads は塗らずに上下をオレンジの線で挟む */
+.works{padding:var(--s10) 0 0}
+.works .top{padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s7)}
+.works h2{font:800 var(--fs-d1)/.86 var(--display);font-stretch:75%;letter-spacing:-.02em}
+.dot{color:var(--accent)}
+.works .top p{max-width:26em}
+.shelf{--bc:transparent;--bci:var(--ink)}
+.shelf.k0,.shelf.k2{--bc:var(--accent);--bci:var(--on-accent)}
+.shelf.k1,.shelf.k3{--bci:var(--accent)}   /* Reels & Ads と Banners & SNS は塗らず、オレンジの線と文字（ユーザー指示 2026-12-04） */
+.shelf.k1 .band::before,.shelf.k1 .band::after,.shelf.k3 .band::before,.shelf.k3 .band::after{content:"";position:absolute;left:0;right:0;height:var(--rule-w);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--inout)}
+.band::before{top:0}.band::after{bottom:0}
+/* 棚が画面に入ったら、見出しと帯（塗りなしは線）が左からひゅっと出る（修正点シート No.22） */
+.shelf.k0 .band,.shelf.k2 .band{clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--inout)}
+.band h3,.band .side{opacity:0;transform:translateX(-48px);transition:opacity var(--t-panel) var(--out) .25s,transform var(--t-panel) var(--out) .25s}
+.shelf.in .band{clip-path:inset(0)}.shelf.in .band::before,.shelf.in .band::after{transform:none}.shelf.in .band h3,.shelf.in .band .side{opacity:1;transform:none}
+.row .va{font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em;color:var(--ink-2);white-space:nowrap;display:inline-block}
+.band{position:relative;background:var(--bc);color:var(--bci);padding:var(--s5) var(--gutter) var(--s4);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4)}
+.band h3{font:800 var(--fs-d3)/.95 var(--display);font-stretch:75%;letter-spacing:-.02em;white-space:nowrap}
+.band .ja{font:500 var(--fs-s)/1.5 var(--jp);display:block;margin-top:var(--s2);letter-spacing:.04em;color:var(--ink)}   /* 13px は赤の面・地の上でも --ink（4.79:1 以上） */
+.band .side{display:flex;align-items:flex-end;gap:var(--s4)}
+.band .n{font:500 var(--fs-s)/1.5 var(--display);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}   /* 件数は控えめに（大きな数字は成果だけに使う） */
+.band .arw{display:flex;gap:var(--s2)}
+.band .arw button{width:44px;height:44px;border-radius:999px;border:var(--rule-w) solid currentColor;background:none;color:inherit;font:500 var(--fs-h)/1 var(--display);cursor:pointer;transition:background-color var(--t-micro) var(--out),color var(--t-micro) var(--out)}
+.band .arw button:hover{background:var(--bci);color:var(--bg)}
+.shelf.k0 .band .arw button:hover,.shelf.k2 .band .arw button:hover{color:var(--accent)}
+.band .arw button[aria-disabled="true"]{opacity:.35;cursor:default;background:none;color:inherit}
+.row{display:flex;gap:24px;overflow-x:auto;list-style:none;padding:var(--s6) var(--gutter) var(--s7);scroll-padding-left:var(--gutter);scrollbar-width:thin}
+.row li{flex:0 0 var(--w);max-width:var(--w);min-width:0;scroll-snap-align:start;opacity:0;transform:translateX(64px);transition:opacity var(--t-panel) var(--out),transform var(--t-panel) var(--out);transition-delay:calc(var(--i) * 70ms)}
+.shelf.in .row li{opacity:1;transform:none}
+.row .m{display:block;position:relative;overflow:hidden;background:var(--ink)}
+.row img,.row video{width:100%;aspect-ratio:var(--ar);object-fit:cover;object-position:top;display:block;transition:transform var(--t-panel) var(--out)}
+.row a:hover img,.row a:hover video{transform:scale(1.05)}
+.row a:focus-visible{outline:none}
+.row a:focus-visible .m{outline:2px solid var(--ink);outline-offset:3px}
+.row .cap{margin-top:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.row .meta{font:500 var(--fs-xs)/1.6 var(--display);letter-spacing:.02em;color:var(--ink-2)}
+.row .t{font-size:var(--fs-s);font-weight:500;line-height:1.5;word-break:auto-phrase;overflow-wrap:anywhere}   /* 長い見出しでカードの幅が広がらないように */
+.row .f{--w:calc(var(--base) * 2 + 24px)}
+.row .f img,.row .f video{aspect-ratio:var(--ar-f)}
+.row .f .t{font:800 var(--fs-d3)/.95 var(--display);font-stretch:75%;letter-spacing:-.02em}
+.row .f .did{font-size:var(--fs-body);line-height:1.8;max-width:28em;word-break:auto-phrase}
+/* LP とバナーは 4 枚と 5 枚目が 6 割ほど見える幅（Reels & Ads と同じ見え方。ユーザー指示 2026-12-04） */
+.lp{--base:max(200px,calc((100vw - var(--gutter)) / 4.6 - 24px));--w:var(--base);--ar:4/5;--ar-f:8/5}
+.mv{--base:200px;--w:var(--base);--ar:9/16;--ar-f:9/16}
+.mv .row .f{--w:calc(var(--base) * 1.4)}   /* リールは主役も縦 9:16 のまま（顔やテロップを切らない） */
+.sa{--base:360px;--w:var(--base);--ar:16/10;--ar-f:16/10}
+.bn{--base:max(180px,calc((100vw - var(--gutter)) / 4.6 - 24px));--w:var(--base);--ar:1/1;--ar-f:2/1}
+@media (max-width:767px){.lp{--base:160px}.mv{--base:140px}.sa{--base:220px}.bn{--base:140px}.row .f{--w:min(calc(var(--base) * 1.6),calc(100vw - 2 * var(--gutter) - 24px))}.band{flex-wrap:wrap}.band .arw{display:none}}
+
+/* 流れる帯：主役色で塗った面に 3 つの言葉 */
+.ticker{background:var(--accent);color:var(--on-accent);overflow:hidden;padding:var(--s7) 0;margin-top:var(--s10)}
+.ticker .tr{display:flex;width:max-content;animation:slide 40s linear infinite;font:800 var(--fs-d2)/1 var(--display);font-stretch:75%;letter-spacing:-.02em;white-space:nowrap}
+.ticker span{display:flex;align-items:center}
+.ticker span::after{content:"";width:.22em;height:.22em;border-radius:50%;background:var(--on-accent);margin:0 .5em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* About：左にイラスト、右に人物・できること・進め方 */
+.about{padding:var(--s10) var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s7) 24px;border-bottom:var(--rule-w) solid var(--rule)}
+.about h2,.contact h2{font:800 var(--fs-d2)/.88 var(--display);font-stretch:75%;letter-spacing:-.02em}
+.about .pic{grid-column:1/6;align-self:start;position:sticky;top:calc(var(--nav-h) + var(--s5))}   /* 右の文章を読み進める間、イラストが横に付いてくる */
+.about .pic img{width:100%;height:auto;aspect-ratio:1200/1491;object-fit:cover}
+.about .bio{grid-column:7/13;display:flex;flex-direction:column;gap:var(--s7)}
+.about .who{font:500 var(--fs-h)/1.4 var(--display);letter-spacing:.02em;margin-top:var(--s5)}
+.about .prof{max-width:38em;margin-top:var(--s4)}
+/* できること：タグを並べず、3 つの段に分けて文章のように読ませる */
+.caps{display:grid;border-top:var(--rule-w) solid var(--rule)}
+.caps div{display:grid;grid-template-columns:9em 1fr;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
+.caps dt{font:500 var(--fs-s)/1.9 var(--jp);color:var(--ink-2)}
+.caps dd{font-size:var(--fs-body);line-height:1.9}
+@media (max-width:1023px){.caps div{grid-template-columns:1fr;gap:var(--s1)}}   /* 2 列の About では項目名を上に置き、言葉が 1 語ずつ折り返さないように */
+.steps{list-style:none;border-top:var(--rule-w) solid var(--rule)}
+.steps details{border-bottom:1px solid var(--rule)}
+.steps summary{list-style:none;display:grid;grid-template-columns:48px 1fr 24px;gap:var(--s3);align-items:baseline;padding:var(--s5) 0;cursor:pointer;font:500 var(--fs-h)/1.5 var(--jp);font-feature-settings:"palt";letter-spacing:.02em}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary small{font:500 var(--fs-xs)/1 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.steps summary i{font-style:normal;transition:transform var(--t-ui) var(--out);text-align:right;color:var(--accent)}
+.steps details[open] summary i{transform:rotate(45deg)}
+.steps p{padding:0 0 var(--s5) 60px;max-width:38em}
+@media (max-width:767px){.about .pic{grid-column:1/-1;position:static}.about .bio{grid-column:1/-1}}   /* スマホは 1 列。イラストは切り取らずに全体を見せる（手元のコーヒーまで） */
+@media (max-width:767px){.about{padding:var(--s9) var(--gutter)}.steps p{padding-left:0}}
+
+.contact{padding:var(--s10) var(--gutter)}
+.contact .mail{display:inline;margin-top:var(--s7);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:var(--rule-w);text-underline-offset:.18em;font:800 var(--fs-d3)/1.1 var(--display);font-stretch:75%;letter-spacing:-.01em;transition:color var(--t-micro) var(--out)}
+.contact h2{margin-bottom:var(--s7)}
+.contact .mail:hover{color:var(--accent)}
+@media (max-width:767px){.contact{padding:var(--s9) var(--gutter)}}
+footer{padding:var(--s5) var(--gutter);font:500 var(--fs-xs)/1.6 var(--display);color:var(--ink-2);border-top:var(--rule-w) solid var(--rule)}
+.cmp-link{position:fixed;right:var(--s3);bottom:var(--s3);z-index:40;font:500 var(--fs-xs)/1 var(--display);background:var(--ink);color:var(--bg);padding:var(--s3) var(--s4);border-radius:999px;min-height:44px;display:flex;align-items:center}
+body.case-open .cmp-link,body.op-on .cmp-link{display:none}
+body.op-on{overflow:hidden}
+
+/* オープニングの幕（v4/opening.js） */
+.op-stage{position:fixed;inset:0;z-index:50;overflow:hidden}
+.op-stage .L{position:absolute;inset:0}
+.sA{background:var(--accent);color:var(--bg)}.sB{background:var(--bg);color:var(--accent)}.sD{background:var(--ink);color:var(--bg)}.sK{background:var(--bg);color:var(--ink)}
+.op-stage .dotc{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--bg)}
+.op-stage .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid currentColor}
+.op-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;font:800 clamp(40px,7.5vw,140px)/.92 var(--display);letter-spacing:-.02em;white-space:nowrap;will-change:transform}
+.cam .ln{display:block}.cam .bw{position:relative;display:inline-block;vertical-align:top}.cam .bw+.bw{margin-left:.24em}
+.cam .w{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.06em;margin-top:-.06em}.cam .wi{display:inline-block}
+.cam .bl,.cam .brr{position:absolute;top:-.04em;bottom:.02em;width:.13em;border:.05em solid currentColor;opacity:0}
+.cam .bl{left:-.16em;border-right:0}.cam .brr{right:-.16em;border-left:0}.cam .bw:has(.bl){margin-left:.42em;margin-right:.18em}
+.shp4{position:absolute;left:50%;top:50%}
+.bx{position:absolute;inset:-18%;border:1px solid currentColor;opacity:.7}
+.bx b{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border:1px solid currentColor;background:var(--ink)}
+.xh{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1px solid currentColor}
+.xh::before,.xh::after{content:"";position:absolute;background:currentColor}.xh::before{left:7px;top:-5px;bottom:-5px;width:1px}.xh::after{top:7px;left:-5px;right:-5px;height:1px}
+.rlab{position:absolute;font:500 var(--fs-xs)/1.5 var(--display);letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}.rlab span{display:block;opacity:.6}
+.rings{position:absolute;inset:0}
+.rw{position:absolute;inset:0;font-family:var(--display);font-weight:800;font-stretch:100%;line-height:1;color:var(--bg)}
+.rw span{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
+.rw.o .rc{color:transparent;-webkit-text-stroke:1.2px var(--bg)}
+.rw .sep{width:1.1em;height:1em}
+.rw .sep::before{content:"";position:absolute;left:50%;top:50%;width:.3em;height:.3em;margin:-.15em 0 0 -.15em;border-radius:50%;background:var(--accent)}
+.op-fdot{position:fixed;left:0;top:0;border-radius:50%;background:var(--accent);z-index:58;pointer-events:none;opacity:0;will-change:transform}
+.op-skip{position:fixed;right:var(--s6);top:var(--s6);z-index:60;font:500 var(--fs-s)/1 var(--display);background:var(--bg);color:var(--ink);border:var(--rule-w) solid var(--ink);border-radius:999px;min-height:44px;padding:0 var(--s5);cursor:pointer}
+.op-skip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}   /* 暗い場面でも見える枠 */
+.cmp-tags{display:flex;justify-content:space-between}
+.shelf.snap .row{scroll-snap-type:x mandatory}   /* カードが出そろってから吸着させる（読み込み直後に棚が横にずれないように） */
+@media (max-width:767px){.op-skip{right:var(--s4);top:var(--s7)}}
+
+/* 案件ページ（円で開閉。v3 の作りを O の配色に） */
+.case{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);overflow:auto;clip-path:circle(0 at var(--x,50%) var(--y,50%));visibility:hidden;transition:clip-path .8s var(--inout),visibility 0s .8s}
+.case.open{clip-path:circle(150% at var(--x,50%) var(--y,50%));visibility:visible;transition:clip-path .9s var(--inout)}
+.case .bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:0 var(--gutter);height:var(--nav-h);background:var(--bg);border-bottom:var(--rule-w) solid var(--rule)}
+.case .bar .label{margin:0}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;white-space:nowrap;font:500 var(--fs-s)/1 var(--jp);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:0 var(--s4);text-decoration:none;cursor:pointer;transition:background-color var(--t-micro) var(--out)}
+.btn:hover{background:var(--accent)}
+/* 画像の拡大表示（〇〇集などの制作物をタップしたとき）。枠の外をタップ・下へスワイプ・Esc・「閉じる」で閉じる */
+.lb{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:calc(var(--s7) + 44px) var(--gutter) var(--s7);border:0;background:transparent;display:none;place-items:center;touch-action:none;overscroll-behavior:contain}
+.lb[open]{display:grid}
+.lb::backdrop{background:rgb(28 27 24 / .88)}
+.lb img{max-width:100%;min-width:min(100%,640px);max-height:calc(100dvh - 2 * var(--s7) - 44px);width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;opacity:0;transform:scale(.96);transition:opacity var(--t-ui) var(--out),transform var(--t-ui) var(--out)}
+.lb.in img{opacity:1;transform:none}
+.lb .lb-x{position:absolute;top:calc((var(--nav-h) - 44px) / 2);right:var(--gutter);   /* 案件ページの「閉じる」とぴったり重ねる（2 つに見えないように） */background:var(--bg);color:var(--ink)}
+.lb .lb-x:hover{background:var(--accent);color:var(--on-accent)}
+.lb .lb-hint{position:absolute;bottom:var(--s4);left:0;right:0;text-align:center;font:500 var(--fs-xs)/1.6 var(--jp);color:var(--bg);opacity:.8}
+@media (hover:hover){.lb .lb-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.lb img{transition:none}}
+.case-in{padding:var(--s7) var(--gutter) var(--s10);max-width:1360px;margin:0 auto}
+.case h1{font:800 var(--fs-d3)/.95 var(--display);font-stretch:75%;letter-spacing:-.02em;max-width:16em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);margin:var(--s5) 0 var(--s6);font:500 var(--fs-xs)/1.6 var(--display);color:var(--ink-2)}
+.meta b{display:block;color:var(--ink);font:500 var(--fs-s)/1.6 var(--jp);margin-top:2px}
+.facts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s6) var(--s7);padding-bottom:var(--s7);border-bottom:var(--rule-w) solid var(--rule);margin-bottom:var(--s7)}
+.facts p{max-width:38em}
+.role{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:var(--fs-s)}
+.role li:not(:last-child)::after{content:"／";margin-left:var(--s3);color:var(--ink-2)}   /* 区切りは前の項目に付ける（折り返しても行頭に「／」が来ない） */
+.media-row{display:flex;flex-wrap:wrap;gap:var(--s6);align-items:flex-start}
+.block{min-width:0}
+.block-wide{margin-top:var(--s8)}
+.reel{overflow:hidden;aspect-ratio:9/16;background:var(--ink);width:min(300px,100%)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:var(--s4)}
+.shorts .reel{width:100%}
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:var(--rule-w) solid var(--rule);border-bottom:var(--rule-w) solid var(--rule);margin-bottom:var(--s3)}
+.stats div{padding:var(--s5) var(--s4) var(--s4) 0;display:flex;flex-direction:column;gap:var(--s2)}
+.stats div+div{padding-left:var(--s4);border-left:1px solid var(--rule)}
+.stats b{font:800 var(--fs-d3)/1 var(--display);font-stretch:75%;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stats span{font-size:var(--fs-xs);color:var(--ink-2)}
+.stat-note{font-size:var(--fs-body);line-height:1.9;margin-bottom:var(--s6);max-width:46em}
+.process{list-style:none;display:grid;gap:var(--s2)}
+.process li{position:relative;padding-left:var(--s4);font-size:var(--fs-s);line-height:1.8}
+.process li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.seg,.years{display:inline-flex;border:var(--rule-w) solid var(--rule);border-radius:999px;padding:3px;gap:2px}
+.seg button,.years button{font:500 var(--fs-s)/1 var(--display);color:var(--ink);background:none;border:0;border-radius:999px;min-height:44px;padding:0 var(--s4);cursor:pointer}
+.years{margin:0 0 var(--s6)}.years button{font:800 var(--fs-h)/1 var(--display);font-stretch:75%;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"],.years button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.note-line{font-size:var(--fs-body);margin:-2px 0 var(--s3);max-width:46em;line-height:1.8}
+.matrix-wrap{overflow-x:auto;padding-bottom:6px}
+.matrix{border-collapse:collapse;min-width:640px}
+.matrix th{font:500 var(--fs-xs)/1.6 var(--display);color:var(--ink-2);text-align:left;padding:var(--s3) var(--s4);vertical-align:bottom}
+.matrix tbody th{vertical-align:middle;color:var(--ink);font:500 var(--fs-s)/1.6 var(--jp);width:9em}
+.matrix td{padding:var(--s4);border-top:1px solid var(--rule)}
+.matrix td+td{border-left:1px solid var(--rule)}
+.matrix .sizes{gap:var(--s3);flex-wrap:nowrap}
+.ba-tag{display:inline-block;position:static;margin-bottom:var(--s2);font:500 var(--fs-xs)/1 var(--jp);background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:999px}   /* ラベルは画像の外（上）に置く。画像の中のロゴに重ねない */
+.ba-tag.r{background:none;color:var(--ink);border:1px solid var(--ink);padding:5px 9px}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:var(--s7);padding:var(--s6) 0;border-top:1px solid var(--rule)}
+.pt:first-of-type{border-top:0;padding-top:4px}
+.pt h3{font:500 var(--fs-h)/1.5 var(--jp);font-feature-settings:"palt";letter-spacing:.02em;margin-bottom:var(--s3)}
+.pt-text p{font-size:var(--fs-body);line-height:1.9;margin-top:var(--s2)}
+.pt-text b{display:inline-block;font:500 var(--fs-xs)/1 var(--jp);color:var(--bg);background:var(--ink);border-radius:999px;padding:4px 8px;margin-right:var(--s2);vertical-align:1px}
+.pt-media figure{margin:0;position:relative}
+.pt-media img,.pt-media video{display:block;width:100%;background:#fff}
+.cmp{position:relative;overflow:hidden;background:#fff;user-select:none}
+.cmp>img{display:block;width:100%}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-before img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
+.cmp-line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:15px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.hint-line{font-size:var(--fs-xs);color:var(--ink-2);margin-top:var(--s2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:start}
+.pair.narrow{max-width:520px}.pair.narrow img{max-height:440px;object-fit:contain}.pair.stack{grid-template-columns:1fr}
+.gal{display:grid;gap:var(--s3);justify-items:start}.gal figure{width:100%}.gal img[hidden]{display:none}
+.vid{position:relative}.vid.narrow{max-width:340px}
+.tabs .seg{flex-wrap:wrap;margin-bottom:var(--s3)}
+.tab-pane{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--s5);align-items:start}
+.tab-pane[hidden]{display:none}
+.tab-media{position:relative;background:#fff;overflow:hidden}.tab-media img,.tab-media video{display:block;width:100%}
+.tab-pane p{font-size:var(--fs-body);line-height:1.9}
+.spair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}.spair figure{margin:0;position:relative}.spair .full-scroll{height:min(64vh,560px)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);align-items:start}
+.flow li{position:relative}
+.flow li+li::before{content:"→";position:absolute;left:-20px;top:40px;color:var(--ink-2);font-size:16px}
+.flow p{font-size:var(--fs-xs);color:var(--ink-2);margin-top:var(--s2)}
+.steps2 .flow{max-width:980px}.steps2 .flow figure{margin:0;position:relative}
+.steps2 .flow img,.steps2 .flow video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.steps2 .flow p{font-size:var(--fs-s);line-height:1.8;color:var(--ink)}
+.pair-one img{display:block;width:100%;max-width:1100px;background:#fff}
+.linkp{display:grid;grid-template-columns:minmax(0,1.1fr) 90px minmax(0,1fr);align-items:center;max-width:1100px}
+.linkp figure{margin:0;position:relative}
+.linkp img,.linkp video{display:block;width:100%;background:#fff}
+.linkp .lp-r video{max-height:640px;object-fit:contain}
+.linkp figcaption{font-size:var(--fs-xs);color:var(--ink-2);margin-top:var(--s2)}
+.lp-mid{color:var(--ink-2);padding:0 10px}.lp-mid svg{width:100%;height:40px;display:block}
+.pair-note{margin-top:var(--s4);max-width:1100px;font-size:var(--fs-body);line-height:1.9;border-top:1px solid var(--rule);padding-top:var(--s3)}
+.pair-note .pn{display:inline-block;font:500 var(--fs-xs)/1 var(--display);letter-spacing:.08em;color:var(--bg);background:var(--ink);border-radius:999px;padding:4px 8px;margin-right:var(--s3);vertical-align:1px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);max-width:1100px}
+/* 〇〇集のタイル：PC 4 列（写真は 3 列）・SP 2 列。バナーは切らずに枠へ収め、写真は枠いっぱい */
+/* 広告バナー集：組ごとに 1 行。幅を縦横比で分けるので高さがそろう。行の最大幅で高さの上限（--H）を決める */
+.adrows{display:flex;flex-direction:column;gap:var(--s7);container-type:inline-size;--H:min(clamp(240px,26vw,380px),calc((100cqw - (var(--cm) - 1) * var(--g)) / var(--rm)));--g:var(--s4)}   /* 一番横に長い組（--rm）が幅に収まる高さを上限にして、全部の行を同じ高さにそろえる */
+.adrow{display:flex;gap:var(--g);align-items:flex-start;max-width:calc(var(--H) * var(--r) + (var(--c) - 1) * var(--g))}
+.adrow figure{margin:0;min-width:0;flex:var(--f) 1 0}
+.adrow a{display:block;overflow:hidden;cursor:zoom-in}
+.adrow img{display:block;width:100%;height:auto;outline:1px solid color-mix(in srgb,var(--ink) 15%,transparent);outline-offset:-1px;transition:transform var(--t-ui) var(--out)}
+.adrow a:hover img{transform:scale(1.03)}
+.adrow figcaption{margin-top:var(--s2);font:500 var(--fs-xs)/1.6 var(--jp);color:var(--ink-2)}
+/* スマホ：同じ高さのまま横にスクロール（次の 1 枚が端から見える） */
+@media (max-width:767px){.adrows{gap:var(--s6)}.adrow{max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}.adrow figure{flex:none;scroll-snap-align:start}.adrow img{height:220px;width:auto}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.tiles.photo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{aspect-ratio:1/1;background:color-mix(in srgb,var(--ink) 6%,var(--bg));display:flex;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s3);min-width:0}
+.tile a{display:flex;align-items:center;justify-content:center;height:100%;min-width:0;cursor:zoom-in}
+.tile img{display:block;max-width:100%;max-height:100%;object-fit:contain;transition:transform var(--t-ui) var(--out)}
+.tile a:hover img{transform:scale(1.03)}
+/* 2 マス分のタイルも 1 マスと同じ高さにそろえる（枠の幅から 1 マスの高さを計算）。空きマスは後ろのタイルで詰める */
+.tiles{container-type:inline-size;grid-auto-flow:dense;--n:4;--g:var(--s4)}
+.tile.multi{grid-column:span 2;aspect-ratio:auto;height:calc((100cqw - (var(--n) - 1) * var(--g)) / var(--n))}
+.tiles.photo .tile{aspect-ratio:4/5;padding:0}.tiles.photo .tile a{width:100%}.tiles.photo .tile img{width:100%;height:100%;max-height:none;object-fit:cover}
+@media (max-width:767px){.tiles,.tiles.photo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);--n:2;--g:var(--s3)}}
+/* 機能性アイコン：白い地に並べる（ユーザー指示 2026-12-04。前は黒） */
+.icons{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);max-width:1100px}
+.icons li{display:flex;flex-direction:column;align-items:center;gap:var(--s2);font-size:var(--fs-s)}
+.icons img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;outline:1px solid color-mix(in srgb,var(--ink) 15%,transparent);outline-offset:-1px;display:block}
+@media (max-width:767px){.icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}}
+.shots figure{margin:0}.shots img{display:block;width:100%;background:#fff}
+.shots figcaption{font-size:var(--fs-xs);color:var(--ink-2);margin-top:var(--s2);text-align:center}
+.more-line{font-size:var(--fs-s);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:var(--s5)}
+.full{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}.full.sp{max-width:640px}.full-col{position:relative}
+.full-scroll{height:min(72vh,720px);overflow-y:auto;background:#fff;border:1px solid var(--rule)}
+.full-scroll img{display:block;width:100%}
+.tallbox{max-width:720px}
+.gallery{display:flex;flex-wrap:wrap;gap:var(--s5);align-items:flex-start}
+.gallery img{width:min(420px,100%);height:auto}
+.chip{display:inline-block;font:500 var(--fs-xs)/1 var(--jp);background:none;color:var(--ink);border:1px solid var(--ink);padding:6px 10px;border-radius:999px;margin-top:var(--s3)}
+/* LP ビューア：SP/PC を 1 枠で切り替え（端末枠は自前で描く） */
+.viewer{background:var(--ink);border-radius:18px;padding:var(--s3);width:var(--vw,360px);max-width:calc(100vw - 2*var(--gutter));transition:width var(--t-panel) var(--inout)}
+.viewer.pc{--vw:820px}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.viewer .seg{border-color:var(--bg)}.viewer .seg button{color:var(--bg)}.viewer .seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink)}
+.vbar a{font:500 var(--fs-xs)/1 var(--jp);color:var(--bg);border:1px solid var(--bg);border-radius:999px;padding:var(--s3) var(--s3);min-height:44px;display:flex;align-items:center}
+.screen{position:relative;overflow:hidden;background:#fff;border-radius:24px;aspect-ratio:375/700;transition:aspect-ratio var(--t-panel) var(--inout),border-radius var(--t-panel)}
+.viewer.pc .screen{aspect-ratio:1440/860;border-radius:8px}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.vfoot{display:flex;justify-content:space-between;gap:var(--s3);margin-top:var(--s2);font:500 var(--fs-xs)/1.6 var(--display);color:var(--bg);opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:479px){.vfoot span+span{display:none}}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 var(--s7)}
+.hint{position:absolute;left:50%;bottom:var(--s4);transform:translateX(-50%);display:flex;align-items:center;gap:var(--s2);background:var(--ink);color:var(--bg);font:500 var(--fs-xs)/1 var(--jp);padding:var(--s2) var(--s3);border-radius:999px;opacity:0;transition:opacity var(--t-ui);pointer-events:none;white-space:nowrap}
+.hint.on{opacity:1}
+.hint i{width:12px;height:18px;border:1.5px solid currentColor;border-radius:7px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:4px;margin-left:-1px;background:currentColor;border-radius:1px;animation:wheel 1.2s infinite}
+@keyframes wheel{to{transform:translateY(6px);opacity:0}}
+.static{width:min(420px,100%)}.static img{display:block;width:100%}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s5)}
+.sizes figure{margin:0}
+.sizes img{display:block;height:auto;outline:1px solid var(--rule);max-width:100%}
+.sizes figcaption{margin-top:var(--s2);font:500 var(--fs-xs)/1.6 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sizes figcaption b{color:var(--ink);font-weight:500;margin-right:var(--s2)}
+.yt{position:relative;background:var(--ink);width:min(880px,100%);aspect-ratio:16/9;overflow:hidden;border:0;padding:0;cursor:pointer;display:block}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playmark{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.playmark::before{content:"";border-left:18px solid var(--on-accent);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.yt-cap{margin-top:var(--s3);font-size:var(--fs-s);display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
+.yt-cap a{border-bottom:1px solid var(--accent)}
+/* 案件ページの先頭に代表の画像（開いてすぐ作品が見える）・最後に「次の案件」 */
+.lead-media{margin:0 0 var(--s7)}   /* 黒い地は敷かない。横長は幅いっぱい、縦長・動画は高さを抑えて左に置く */
+.lead-media.h img{display:block;width:100%;height:auto}
+.lead-media.v img,.lead-media.v video{display:block;width:auto;max-width:100%;max-height:min(72vh,720px);height:auto}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.demos figure{margin:0}.demos video{display:block;width:100%;height:auto;outline:1px solid var(--rule)}
+.demos figcaption{font-size:var(--fs-s);line-height:1.7;margin-top:var(--s2)}
+@media (max-width:767px){.demos{grid-template-columns:1fr}}
+.variant{padding-top:var(--s7);border-top:var(--rule-w) solid var(--rule)}
+.next{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);margin-top:var(--s10);padding-top:var(--s5);border-top:var(--rule-w) solid var(--rule)}
+.next b{display:block;font:800 var(--fs-d3)/.95 var(--display);font-stretch:75%;letter-spacing:-.02em;margin-top:var(--s2)}
+.next a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:var(--rule-w);text-underline-offset:.15em}
+.pairwork{margin-top:var(--s10);padding-top:var(--s7);border-top:var(--rule-w) solid var(--rule)}
+.pairwork h2{font:800 var(--fs-d3)/.95 var(--display);font-stretch:75%;letter-spacing:-.02em;margin-bottom:var(--s4)}
+.viewer :focus-visible{outline-color:var(--bg)}
+.case video[data-tap]{cursor:pointer}
+@media (max-width:1000px){.facts{grid-template-columns:1fr 1fr}.facts .f-desc{grid-column:1/-1}}
+@media (max-width:700px){
+  .facts{grid-template-columns:1fr}
+  .stats:not(.few){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats:not(.few) div:nth-child(3){padding-left:0;border-left:0}
+  .stats:not(.few) div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .stats.few div{padding-right:var(--s2)}.stats.few div+div{padding-left:var(--s2)}
+  .pt{grid-template-columns:1fr}
+  .full{gap:var(--s2)}.full-scroll{height:60vh}
+  .reel{width:min(260px,100%)}
+  .shorts{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+  .tab-pane{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:var(--s3)}.flow li+li::before{content:"↓";position:static;display:block;text-align:center;margin-bottom:6px}
+  .linkp{grid-template-columns:1fr}.lp-mid{transform:rotate(90deg);width:70px;margin:6px auto}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .band,.band h3,.band .side,.band::before,.band::after{transition:none!important;clip-path:none!important;opacity:1!important;transform:none!important}
+  .case,.case.open,.viewer,.screen{transition:none}
+  .ticker .tr{animation:none}
+  .row li{opacity:1;transform:none;transition:none}
+  .row img,.row video{transition:none}
+}
+</style>
 </head>
 <body>
-<header class="nav">
-  <a class="logo" href="#top" aria-label="Top"><span></span></a>
-  <nav>
-    <a href="#works">Works</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<a class="sr" href="#works">作品へ移動</a>
+<header class="nav"><a class="brand" href="#top">Yuri Fujimoto</a><nav aria-label="ページ内"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
 <main id="top">
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>CREATIVE<br>DIRECTOR</h1>
-      <p class="lead">売れる理由を、デザインに。<br>LP・バナー・広告・SNS・サイト改善まで、一気通貫でつくります。</p>
-      <a class="cta" href="#works">View works ↓</a>
-    </div>
-    <div class="blob" aria-hidden="true">
-      <svg viewBox="0 0 400 400"><path fill="#2f27d8" d="M300 60c50 40 70 110 40 170s-100 110-170 100S40 270 60 190 150 30 220 30c30 0 55 12 80 30z"/></svg>
-    </div>
-    <div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
-    <ul class="meta">
-      <li><small>Based in</small>Tokyo, Japan</li>
-      <li><small>Focus</small>LP / Ads / SNS / Site</li>
-      <li><small>Status</small>Open to work</li>
-    </ul>
-  </section>
-
-  <section id="works" class="works">
-    <div class="section-head">
-      <h2>WORKS <sup id="count"></sup></h2>
-      <div class="filters" id="filters"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="about" class="about">
-    <h2>ABOUT</h2>
-    <div class="about-body">
-      <p>商品とお客さまのインサイトを深掘りし、その商品ならではの強みを見出して、LP・バナー・広告クリエイティブに落とし込んでいます。<br>
-担当領域は、EC運営、LP制作、広告クリエイティブ制作、SNS運用までと幅広く対応しています。<br>
-作って終わりにせず、定量データから改善点を見つけ、PDCAを回すところまで一気通貫で担います。<br>
-「なぜこの表現なのか」を、数字と言葉で説明できるクリエイティブを大切にしています。</p>
-      <ul class="skills">
-        <li>Art Direction</li><li>LP / Web Design</li><li>Shopify</li><li>Banner / Ads</li><li>Instagram</li><li>Figma / Photoshop / Illustrator</li>
-      </ul>
+  <section class="hero" aria-label="トップ">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="copy">
+      <h1 class="title" id="title" aria-label="Creative Director." lang="en"></h1>
+      <!-- <p class="lead jp">売れる理由を見つけて、かたちにして、数字で確かめる。</p>  名前に差し替え（ユーザー指示 2026-12-04） -->
+      <p class="lead hname" lang="en">Yuri Fujimoto</p>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>LET'S<br>TALK.</h2>
-    <a class="mail" href="mailto:yuri.fujimoto2205@gmail.com">your-address@example.com</a>
+  <section class="works" id="works" aria-labelledby="worksTitle">
+    <div class="top"><h2 id="worksTitle" lang="en">Works<span class="dot" aria-hidden="true">.</span></h2></div>
+    <div id="shelves"></div>
   </section>
+
+  <section class="ticker" aria-label="大切にしていること"><p class="sr" lang="en">Insight to improvement. Blend code and design. Designing with code, measuring with data.</p><div class="tr" id="ticker" aria-hidden="true" lang="en"></div></section>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="pic"><img src="shared/media/about/portrait_pnk.jpg" alt="Yuri Fujimoto のイラスト。デニムジャケットを着て、コーヒーを持っている" loading="lazy" width="1200" height="1491"></div>
+    <div class="bio">
+      <div>
+        <h2 id="aboutTitle" lang="en">About<span class="dot" aria-hidden="true">.</span></h2>
+        <p class="who">Yuri Fujimoto</p>
+        <p class="prof jp">EC ブランドの LP・リール広告・サイト改修を、構成と台本づくりから公開後の数値改善まで一貫して担当しています。インタラクションやモーションを活かした視覚体験の設計に加え、近年は AI を活用したビジュアル制作や、業務改善アプリの開発にも取り組んでいます。</p>
+      </div>
+      <div><p class="label" lang="en">What I do</p>
+        <!-- data.js の担当範囲から選んだ言葉だけ（作らない。brief）。似た言い方は 1 つにまとめた -->
+        <dl class="caps jp">
+          <div><dt>企画・設計</dt><dd>要件定義、構成・企画、台本、画面遷移図、ワイヤーフレーム</dd></div>
+          <div><dt>ディレクション・制作</dt><dd>ディレクション、AIディレクション、UI/UXデザイン、ページデザイン、バナー制作、リール制作、編集</dd></div>
+          <div><dt>運用・開発・進行</dt><dd>広告運用、開発（AI活用）、制作会社とのやりとり、スケジュール管理</dd></div>
+        </dl></div>
+      <div>
+        <p class="label">How I work</p>
+        <ol class="steps jp">
+          <li><details open><summary><small>01</small>インサイトを掘る<i aria-hidden="true">+</i></summary><p>商品とお客さまの声、レビュー、検索や広告のデータから「なぜ買うのか」「なぜ迷うのか」を洗い出します。</p></details></li>
+          <li><details><summary><small>02</small>強みを一つに絞る<i aria-hidden="true">+</i></summary><p>その商品ならではの強みを見つけ、LPや広告で最初に伝える一言を決めます。</p></details></li>
+          <li><details><summary><small>03</small>かたちにする<i aria-hidden="true">+</i></summary><p>LP、バナー、広告クリエイティブ、リール動画、SNS投稿へ。構成案・台本・ディレクションから制作まで担います。</p></details></li>
+          <li><details><summary><small>04</small>数字で磨く<i aria-hidden="true">+</i></summary><p>公開して終わりにせず、定量データから改善点を見つけ、PDCAを回し続けます。</p></details></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle"><h2 id="contactTitle" lang="en">Contact<span class="dot" aria-hidden="true">.</span></h2><a class="mail" href="mailto:yuri.fujimoto2205@gmail.com">yuri.fujimoto2205<wbr>@gmail.com</a></section>
 </main>
+<footer>© 2026 Yuri Fujimoto</footer>
 
-<footer>© 2026 YURI. All rights reserved.</footer>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle"></div>
+<dialog class="lb" id="lb" aria-label="画像の拡大表示"><button type="button" class="btn lb-x">閉じる</button><img alt="" draggable="false"><p class="lb-hint">下へスワイプ、または枠の外をタップで閉じる</p></dialog>
+<!-- 試作用の「案の比較へ」は公開版では外す -->
 
-<div class="modal" id="modal" hidden>
-  <button class="close" id="close" aria-label="Close">×</button>
-  <div class="modal-inner" id="modalInner"></div>
-</div>
+<script src="shared/data.js"></script>
+<script src="shared/router.js"></script>
+<script src="opening.js"></script>
+<script>
+const $ = s => document.querySelector(s), E = Parts.esc;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// foriio の作品を足す（v4 だけ。data.js の WORKS 自体の定義は変えない）
+WORKS.push(...V4.extra);
+Object.assign(WORKS.find(w => w.id === "even-summer-functional-wear") || {}, V4.functionalWear);   // 機能性アイコンとサイズ展開を足す
+const FEAT = Object.fromEntries(V4.featured.map(f => [f.id, f]));
+const clientOf = w => V4.clientOverride[w.id] || (w.client && w.client !== "社内業務ツール" ? w.client : (V4.clients[w.id] || ""));
+const titleOf = w => V4.titleOverride[w.id] || w.title;
+// カードでは、上の段に出しているクライアント名と同じ書き出しを省く（細いカードでタイトルが 6 行になるのを防ぐ）。案件ページは元のまま
+const cardTitle = (t, cl) => cl && t.startsWith(cl + " ") ? t.slice(cl.length + 1) : t;
+const posterOf = w => (w.reels && w.reels[0] && w.reels[0].poster) || (w.thumbVideo && w.thumbVideo.poster) || w.img;
+const CAT_JA = { LP: "LP", MOVIE: "動画", ADS: "広告", BANNER: "バナー", INSTAGRAM: "Instagram", SITE: "サイト", APP: "アプリ" };
 
-<script src="works.js"></script>
-<script src="script.js"></script>
+/* ---------- 小さなトゥイーン（v3 と同じ） ---------- */
+const Ease = {
+  p2io: t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2,
+  elasticOut: (t, p = .8) => t === 0 || t === 1 ? t : 2 ** (-10 * t) * Math.sin((t - p / 4) * 2 * Math.PI / p) + 1,
+};
+function tween({ dur, ease, delay = 0, step }) {
+  return new Promise(res => { const t0 = performance.now() + delay * 1000;
+    (function f(now) { const t = Math.min(Math.max((now - t0) / (dur * 1000), 0), 1); step(ease(t)); if (t < 1) requestAnimationFrame(f); else res(); })(performance.now()); });
+}
+
+/* ---------- ヒーロー：見出しと作品の壁 ---------- */
+const title = $("#title");
+const chars = s => [...s].map(c => `<span class="ch">${c}</span>`).join("");
+title.innerHTML = `<span class="kl" aria-hidden="true">${chars("Creative")}</span><span class="kl" aria-hidden="true">${chars("Director")}<span class="ch dot" id="hdot">.</span></span>`;
+{ // 壁：16 枚。4 列×4 段で、左から 1 列目・2 列目…の順に i % 4 の列へ入る（ユーザー指定 2026-12-04：SIZE VISUALIZER は見切れない 2 列目へ）
+  // 外したもの：AI Product Detail Motion・Natu Rock × EVEN・福BOX B案（ユーザー指示）、決済方法のご案内（16 枚に収めるため）
+  const WALL = [
+    ["funqten-ec-renewal"], ["styleeven-caddybag-cover"], ["beaxis-even"], ["even-summer-jumbo-fukubox"],
+    ["description-studio"], ["size-visualizer"], ["even-japan-open-collection"], ["lookbook-code-builder", "shared/media/lcb/thumb_tate.jpg"],
+    ["foriio-nba-fog"], ["even-aw-new-2items-10off"], ["kolepa-26aw-lookbook-vol2"], ["foriio-nike-dunk-samba"],
+    ["even-fukubox-2026"], ["foriio-coupon-flyer"], ["mizuno-even-glove-driver-cover"], ["kappa-even-game-polo"]];
+  $("#wall").innerHTML = WALL.map(([id, src]) => src || posterOf(WORKS.find(w => w.id === id) || {})).filter(Boolean).map(s => `<img src="${s}" alt="">`).join("");
+}
+// 文字に触れると縮んで弾んで戻る（v3 からの持ち味。オープニングのあとから有効）
+// 作品の壁：着地が済んだあと、壁の傾きに沿ってゆっくり上へ流れ続け、マウスに合わせて少しずれる（修正点シート No.14）。
+// 着地の位置を崩さないよう、流れは 0 から始める。768px 未満・reduced-motion では動かさない
+function startWallDrift() {
+  const wall = $("#wall"); if (reduce || innerWidth < 768 || !wall) return;
+  // 回転の中心を元の壁の中心に固定してから作品を足す（足すと高さが変わり、中心がずれて壁が横に飛ぶため）
+  wall.style.transformOrigin = `50% ${wall.offsetHeight / 2}px`;
+  // 列ごとに流れのリズムを変える（ユーザー指示 2026-12-04）。グリッドの 4 列をそのまま縦の列に組み替える（見た目の位置は変わらない）
+  const imgs = [...wall.querySelectorAll("img")], N = 4;
+  const cols = Array.from({ length: N }, () => { const c = document.createElement("div"); c.className = "wcol"; return c; });
+  imgs.forEach((im, i) => cols[i % N].appendChild(im));
+  const own = cols.map(c => c.children.length);
+  // 同じ並びを上に 1 組・下に 2 組足す。上の 1 組の高さぶん持ち上げておくので、見た目は着地の位置のまま。上へも下へも空白を出さずに流れ続ける
+  cols.forEach(c => { const set = [...c.children]; c.prepend(...set.map(im => im.cloneNode())); [1, 2].forEach(() => set.forEach(im => c.appendChild(im.cloneNode()))); });
+  wall.replaceChildren(...cols); wall.classList.add("cols");
+  cols.forEach((c, k) => c.style.transform = `translateY(${-(c.children[own[k]].offsetTop - c.children[0].offsetTop)}px)`);   // 組み替えた瞬間に壁が跳ねないよう、すぐ持ち上げる
+  // 4 列とも同じ速さ（前の設定でいちばん速い列の 1 秒 26px）で、1・3 列目は上へ、2・4 列目は下へ交互に流す（ユーザー指示 2026-12-04）
+  const SPEED = 26, DIR = [-1, 1, -1, 1];
+  const off = [0, 0, 0, 0];
+  let mx = 0, my = 0, sx = 0, sy = 0, last = performance.now(), t = 0, on = true;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(tick); } }).observe(wall.parentElement);
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt; sx += (mx - sx) * .06; sy += (my - sy) * .06;
+    wall.style.transform = `translate(${(sx * -36).toFixed(1)}px,${(sy * -24).toFixed(1)}px) rotate(-11deg)`;
+    cols.forEach((c, k) => {
+      const h = c.children[own[k]].offsetTop - c.children[0].offsetTop;   // 1 組ぶんの高さ
+      off[k] = (off[k] + dt * SPEED) % h;
+      c.style.transform = `translateY(${(-h + DIR[k] * off[k]).toFixed(1)}px)`;
+    });
+    if (on) requestAnimationFrame(tick);
+  }
+}
+function enableTitlePop() {
+  title.classList.add("free");
+  if (reduce) return;
+  title.querySelectorAll(".ch").forEach(c => { let busy = false;
+    const pop = async () => { if (busy) return; busy = true;
+      await tween({ dur: .6, ease: Ease.p2io, step: v => c.style.transform = `scale(${1 - .95 * v})` });
+      await tween({ dur: 1.8, ease: Ease.elasticOut, step: v => c.style.transform = `scale(${.05 + .95 * v})` });
+      c.style.transform = ""; busy = false; };
+    c.addEventListener("pointerenter", pop); c.addEventListener("pointerdown", pop); });
+}
+
+/* ---------- 作品：種別の棚 ---------- */
+const LIST = [];   // 棚に並べた順（案件ページの「次の案件」に使う）
+const SHELVES = [
+  { key: "sa", name: "Site & App", ja: "サイト・アプリ", test: w => w.categories.some(c => c === "SITE" || c === "APP") },
+  { key: "mv", name: "Reels & Ads", ja: "リール・動画・広告", test: w => w.categories.includes("MOVIE") },
+  { key: "lp", name: "Landing Pages", ja: "LP・特集ページ", test: w => w.categories.includes("LP") },
+  { key: "bn", name: "Banners & SNS", ja: "バナー・SNS", test: () => true },
+];
+{
+  // 福BOX C案は未採用（未発表素材）。会社確認まで出さない。サイズ比較ツールは Description Studio と同じ枠で見せる
+  const all = WORKS.filter(w => w.id !== "even-fukubox-2026-c"), placed = new Set();
+  // 一覧では軽い版（shared/media/list/<id>.mp4：H.264・幅 720・crf 28・頭 10 秒・音なし）を使う。案件ページは元の動画
+  const LITE = new Set(["beaxis-even", "even-aw-new-2items-10off", "even-japan-open-collection", "even-summer-jumbo-fukubox", "hurley-phantom-hat-ai", "kolepa-26aw-lookbook-vol2", "styleeven-caddybag-cover"]);
+  const vidOf = w => { const v = (w.reels && w.reels[0]) || w.thumbVideo || null; return v && LITE.has(w.id) ? { ...v, src: `shared/media/list/${w.id}.mp4` } : v; };
+  // LP の棚は、LP の先頭部分の画面（shared/thumbs/lp-fv/<id>.jpg）をサムネイルにする（修正点シート No.15）
+  // 先頭が文字だけの 2 件（kolepa-2026ss-visual・kawarime-wool-summer）は、何の LP か分かりにくいので元のサムネイルのまま
+  const LPFV = new Set(["bogey-lounge-26aw-lookbook","even-exclusive-items","even-fukubox-2026","even-golfwear-for-town","even-payment-methods-info","even-summer-functional-wear","flog-golf-club-caddy-bag","foriio-moncheri-rakuten-lp","kawarime-little-mountain-setup","kawarime-my-way-mountain","kawarime-stylist-collab-vol2","kawarime-yamagoya-items","kolepa-26aw-lookbook","kolepa-26ss-lookbook","kolepa-nameplate-campaign","kolepa-sunglasses-collection","mizuno-even-glove-vol2","naturock-even-bracelet","talking-with-our-japan-director"]);
+  // 何点かをまとめた作品には「View all →」を添える（ユーザー指示 2026-12-04）
+  const VIEWALL = new Set(["foriio-ad-creative", "foriio-campaign", "foriio-sale", "foriio-topics", "foriio-shooting"]);
+  const PIN = V4.pin;   // クーポンチラシ 3 番目、おうち時間 LP 2 番目、リトルマウンテン 3 番目（ユーザー指示 2026-12-04）
+  const mediaOf = (w, key) => { if (key === "lp" && LPFV.has(w.id)) return `<img src="shared/thumbs/lp-fv/${w.id}.jpg" alt="" loading="lazy">`; const v = vidOf(w); return v
+    ? `<video src="${E(v.src)}" poster="${E(v.poster || posterOf(w))}" muted loop playsinline preload="none" aria-hidden="true"></video>`
+    : `<img src="${E(posterOf(w))}" alt="" loading="lazy">`; };
+  $("#shelves").innerHTML = SHELVES.map((s, k) => {
+    const items = all.filter(w => !placed.has(w.id) && s.test(w)); items.forEach(w => placed.add(w.id));
+    const fi = id => V4.featured.findIndex(f => f.id === id);
+    items.sort((a, b) => (FEAT[b.id] ? 1 : 0) - (FEAT[a.id] ? 1 : 0) || (FEAT[a.id] && FEAT[b.id] ? fi(a.id) - fi(b.id) : 0));
+    // 前から何番目に置くかの指定（クーポンチラシは 3 番目。ユーザー指示 2026-12-04）
+    Object.entries(PIN).forEach(([id, at]) => { const i = items.findIndex(w => w.id === id); if (i >= 0) items.splice(at, 0, ...items.splice(i, 1)); });
+    Object.entries(V4.after).forEach(([id, prev]) => { const i = items.findIndex(w => w.id === id); if (i < 0 || !items.some(w => w.id === prev)) return; const [m] = items.splice(i, 1); items.splice(items.findIndex(w => w.id === prev) + 1, 0, m); });
+    if (!items.length) return "";
+    LIST.push(...items);
+    // Banners & SNS は件数を出さない（ユーザー指示 2026-12-04）
+    const count = `<span class="n">${items.length} works</span>`;
+    return `<section class="shelf ${s.key} k${k}" aria-labelledby="sh-${s.key}"><div class="band"><h3 id="sh-${s.key}"><span lang="en">${s.name}</span><span class="ja">${s.ja}</span></h3>
+      <div class="side">${s.key === "bn" ? `<!-- ${count} -->` : count}<div class="arw"><button type="button" data-dir="-1" aria-label="${s.name} を前へ送る"><span aria-hidden="true">←</span></button><button type="button" data-dir="1" aria-label="${s.name} を次へ送る"><span aria-hidden="true">→</span></button></div></div></div>
+      <ul class="row">${items.map((w, i) => { const f = FEAT[w.id], cl = clientOf(w);
+        // Site & App と Reels & Ads は、主役以外も主役と同じ大きさ・同じ見出しで並べる（修正点シート No.4）
+        const big = f || s.key === "sa" || s.key === "mv";
+        return `<li class="${big ? "f" : ""}" style="--i:${Math.min(i, 8)}"><a href="#work/${w.id}" data-id="${w.id}"><span class="m">${mediaOf(w, s.key)}</span>
+        <span class="cap"><span class="meta">${E([cl, w.year].filter(Boolean).join("　")) || "&nbsp;"}</span>
+        <span class="t">${E(f ? f.en : cardTitle(titleOf(w), cl))}${VIEWALL.has(w.id) ? ` <span class="va" lang="en">View all →</span>` : ""}</span>${f ? `<span class="did jp">${E(f.did)}</span>` : ""}</span></a></li>`; }).join("")}</ul></section>`;
+  }).join("");
+  // カードを押すと、押した位置から円で案件ページを開く
+  $("#shelves").addEventListener("click", e => { const a = e.target.closest("a[data-id]"); if (!a) return; e.preventDefault();
+    const w = WORKS.find(x => x.id === a.dataset.id); Router.open(w, { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }); });
+  // 矢印で 1 画面分ずつ送る
+  document.querySelectorAll(".shelf").forEach(sh => { const row = sh.querySelector(".row"), bs = sh.querySelectorAll(".arw button");
+    // disabled にするとフォーカスが消えるので、aria-disabled で示す
+    const upd = () => { bs[0].setAttribute("aria-disabled", row.scrollLeft < 4); bs[1].setAttribute("aria-disabled", row.scrollLeft + row.clientWidth > row.scrollWidth - 4); };
+    bs.forEach(b => b.onclick = () => b.getAttribute("aria-disabled") !== "true" && row.scrollBy({ left: +b.dataset.dir * row.clientWidth * .8, behavior: reduce ? "auto" : "smooth" }));
+    row.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd(); });
+  // 棚が画面に入ったらカードを順に出す。動画は見えている間だけ再生
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const sh = e.target; sh.classList.add("in"); io.unobserve(sh); setTimeout(() => { sh.querySelector(".row").scrollLeft = 0; sh.classList.add("snap"); }, 1300); } }), { threshold: .15 });
+  document.querySelectorAll(".shelf").forEach(s => io.observe(s));
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { threshold: .4 });
+  document.querySelectorAll(".row video").forEach(v => vio.observe(v));
+}
+
+/* ---------- 流れる帯（brief の 3 つの言葉） ---------- */
+{ const words = ["Insight to improvement.", "Blend code and design.", "Designing with code, measuring with data."];
+  $("#ticker").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join("");
+  }
+
+
+/* ---------- 案件ページ ---------- */
+const box = $("#case");
+const CAN_EMBED = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const DEV = { sp: { w: 375, label: "表示幅 375px（スマホ）" }, pc: { w: 1440, label: "表示幅 1440px（PC）" } };
+// StyleEVEN は CV・CPA・ROAS だけ。消化コスト・粗利は 2026-12-04 にユーザー判断で data.js から外した（以下は念のための保険）
+const HIDE_STATS = ["消化コスト"];
+const resultsOf = w => (w.results || []).map(r => /粗利/.test(r) ? r.replace(/^.*?を¥[\d,]+に抑え、/, "") : r);
+// LP ビューア（1 ページに複数置けるよう id を使わない。福BOX の A案／B案など）
+function viewerHTML(w) {
+  return `<div class="viewer" data-img="${w.img}" data-url="${w.lp.url}">
+    <div class="vbar"><div class="seg" role="group" aria-label="表示の切り替え"><button type="button" data-dev="sp" aria-pressed="true">SP</button><button type="button" data-dev="pc" aria-pressed="false">PC</button></div>
+      <a href="${w.lp.url}" target="_blank" rel="noopener">LPを開く<span aria-hidden="true"> ↗</span></a></div>
+    <div class="screen"><iframe class="lpframe" src="${w.lp.embed}" title="LPのプレビュー" loading="lazy" tabindex="0"></iframe>
+      <span class="hint"><i aria-hidden="true"></i>スクロールできます</span></div>
+    <div class="vfoot"><span class="vlabel">${DEV.sp.label}</span><span>中をスクロールして見られます</span></div></div>`;
+}
+// 案件ページの先頭の代表：リールは動画、横長の画像があれば PC は横・SP は縦で出し分け（修正点シート #6 #7）
+let leadReel = null;
+function leadHTML(w) {
+  leadReel = null; if (w.tall || w.noLead) return "";   // noLead：下に同じ画像が並ぶので出さない
+  // バナー集・ギャラリーは、下に同じ画像が並ぶので先頭の代表を出さない（指定の lead があるものは出す）
+  if (!w.lead && (Parts.has(w.bannerSets) || Parts.has(w.gallery))) return "";
+  const v = (Parts.has(w.reels) && w.reels.length === 1 && w.reels[0]) || w.thumbVideo;
+  if (v) { if (w.reels && w.reels[0] === v) leadReel = w.id;
+    return `<figure class="lead-media v"><video src="${E(v.src)}" poster="${E(v.poster || posterOf(w))}" muted loop playsinline autoplay preload="metadata" aria-label="${E(titleOf(w))}の動画"></video>${leadReel ? `<button class="btn" style="margin-top:12px" data-sound=".lead-media video" aria-pressed="false">音声をオン</button>` : ""}</figure>`; }
+  const wide = w.lead?.pc || ([...(w.banners || []), ...(w.bannerSets || []).flatMap(s => s.items), ...((w.editions && w.editions[0].banners) || [])].find(b => b.w / b.h >= 1.6 && !b.noDims) || {}).src;
+  const sp = w.lead?.sp || posterOf(w);
+  if (wide) return `<figure class="lead-media h"><picture><source media="(max-width:767px)" srcset="${E(sp)}"><img src="${E(wide)}" alt="${E(titleOf(w))}"></picture></figure>`;
+  return sp ? `<figure class="lead-media v"><img src="${E(sp)}" alt="${E(titleOf(w))}"></figure>` : "";
+}
+function bannerImgs(list, k) {
+  // 画像だけのリンクにも名前を付ける。foriio の広告バナーは寸法を出さない（2184px は配信幅で、実際の入稿サイズではないため）
+  return list.map(b => { const cap = b.noDims ? E(b.label || "") : `<b>${b.w}×${b.h}</b>${E(b.label || "")}`, nm = b.noDims ? (b.label || "バナー") : `${b.w}×${b.h} ${b.label || ""}`;
+    return `<figure><a href="${b.src}" data-lb aria-label="${E(nm)}（拡大して見る）"><img src="${b.src}" alt="" loading="lazy" style="width:${b.noDims ? Math.round(Math.min(340, 200 * b.w / b.h)) : Math.round(b.w * k)}px"></a><figcaption>${cap}</figcaption></figure>`; }).join("");
+}
+function worksHTML(w) {
+  const lp = w.lp, multi = Parts.has(w.reels) && w.reels.length > 1, reel = !multi && Parts.has(w.reels) && w.reels[0];
+  const media = [], wide = [];
+  const ytOnly = !lp && Parts.has(w.youtube);
+  const noMain = !lp && (Parts.has(w.reels) || Parts.has(w.youtube) || Parts.has(w.shorts?.items) || Parts.has(w.banners) || Parts.has(w.bannerSets) || w.matrix || w.site || Parts.has(w.steps?.items) || Parts.has(w.pairs) || Parts.has(w.shots?.items) || w.tall || Parts.has(w.gallery));
+  if (noMain) {} else if (lp?.embed) media.push(`<div class="block"><p class="label">${E(lp.label || "LP")}</p>${viewerHTML(w)}</div>`);
+  else media.push(`<div class="block static">${lp ? `<p class="label">LP</p>` : ""}<img src="${w.img}" alt="">${lp ? `<a class="btn" style="margin-top:12px" href="${lp.url}" target="_blank" rel="noopener">ページを見る<span aria-hidden="true"> ↗</span></a>` : ""}</div>`);
+  if (reel && leadReel !== w.id) media.push(`<div class="block"><p class="label">リール動画</p><div class="reel">${Parts.video(reel)}</div>
+     ${reel.note ? `<span class="chip">${E(reel.note)}</span><br>` : ""}<button class="btn" style="margin-top:12px" data-sound=".reel video" aria-pressed="false">音声をオン</button></div>`);
+  const cls = () => (media.length || wide.length) ? "block-wide" : "";
+  if (w.tall) wide.push(`<section class="${cls()} tallbox"><p class="label">制作物（ページ全体）</p><div class="full-scroll" tabindex="0" role="region" aria-label="ページ全体。中をスクロールできます"><img src="${w.tall}" alt="${E(titleOf(w))}のページ全体" loading="lazy"></div><p class="hint-line jp">枠の中をスクロールして見られます</p></section>`);
+  // 「制作物」の見出しは出さない（ユーザー指示 2026-12-04）
+  if (Parts.has(w.gallery)) wide.push(`<section class="${cls()}"><div class="gallery">${w.gallery.map((s, i) => `<a href="${s}" data-lb aria-label="${E(titleOf(w))} ${i + 1}（拡大して見る）"><img src="${s}" alt="${E(titleOf(w))} ${i + 1}" loading="lazy"></a>`).join("")}</div></section>`);
+  if (multi) wide.push(`<section class="${cls()}"><p class="label">リール動画（${w.reels.length}本）</p>
+     ${w.reelsNote ? `<span class="chip" style="margin:0 0 14px">${E(w.reelsNote)}</span>` : ""}
+     <div class="shorts">${w.reels.map((r, i) => `<div><div class="reel">${Parts.video(r)}</div><button class="btn" style="margin-top:10px" data-sound=".shorts > div:nth-child(${i + 1}) video" aria-pressed="false">音声をオン</button></div>`).join("")}</div></section>`);
+  if (Parts.has(w.banners)) {
+    const k = Math.min(560 / Math.max(...w.banners.map(b => b.w)), 360 / Math.max(...w.banners.map(b => b.h)));
+    wide.push(`<section class="${cls()}"><p class="label">バナー（サイズ展開）</p>${w.bannerNote ? `<p class="note-line jp">${E(w.bannerNote)}</p>` : ""}<div class="sizes">${bannerImgs(w.banners, k)}</div></section>`);
+  }
+  if (w.icons && Parts.has(w.icons.items)) wide.push(`<section class="${cls()}"><p class="label">${E(w.icons.title)}</p><ul class="icons jp">${w.icons.items.map(i => `<li><img src="${i.src}" alt="" loading="lazy"><span>${E(i.cap)}</span></li>`).join("")}</ul></section>`);
+  if (w.matrix) {
+    const k = 230 / Math.max(...w.matrix.rows.flatMap(r => r.cells.flat()).map(b => b.h));
+    wide.push(`<section class="${cls()}"><p class="label">${E(w.matrix.title || "バナー（デザイン × 訴求）")}</p>${w.bannerNote ? `<p class="note-line jp">${E(w.bannerNote)}</p>` : ""}
+      <div class="matrix-wrap"><table class="matrix jp"><thead><tr><th></th>${w.matrix.cols.map(c => `<th scope="col">${E(c)}</th>`).join("")}</tr></thead>
+      <tbody>${w.matrix.rows.map(r => `<tr><th scope="row">${E(r.label)}</th>${r.cells.map(c => `<td><div class="sizes">${bannerImgs(c, k)}</div></td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`);
+  }
+  // サイズ展開のセットは、広い画面では 2 列に並べる（左に寄って右が空かないように）
+  // 縮小率はすべてのセットで同じにする（点数の少ないセットだけ大きく見えないように）
+  const setK = Parts.has(w.bannerSets) ? Math.min(...w.bannerSets.map(set => Math.min(260 / Math.max(...set.items.map(b => b.w)), 300 / Math.max(...set.items.map(b => b.h))))) : 1;
+  // 〇〇集（w.tiles）：見出しなしのそろったタイル。1 枚の組は 1 マス、サイズ展開のある組は 2 マスにまとめる
+  const tileA = (b, nm) => `<a href="${b.src}" data-lb aria-label="${E(nm)}（拡大して見る）"><img src="${b.src}" alt="" loading="lazy"></a>`;
+  // 広告バナー集（tiles:"rows"）：1 組を 1 行に。正方形・横長・縦長を同じ高さでそろえ、組の見出しは出さない
+  if (w.tiles === "rows" && Parts.has(w.bannerSets)) wide.push(`<section class="${cls()}"><div class="adrows" style="${(() => { const m = w.bannerSets.map(s => [s.items.reduce((a, b) => a + b.w / b.h, 0), s.items.length]).sort((a, b) => b[0] - a[0])[0]; return `--rm:${m[0].toFixed(3)};--cm:${m[1]}`; })()}">${w.bannerSets.map(set => {
+    const r = set.items.reduce((s, b) => s + b.w / b.h, 0);
+    return `<div class="adrow" style="--r:${r.toFixed(3)};--c:${set.items.length}">${set.items.map(b => `<figure style="--f:${(b.w / b.h).toFixed(3)}"><a href="${b.src}" data-lb aria-label="${E(set.title + " " + (b.label || ""))}（拡大して見る）"><img src="${b.src}" alt="" loading="lazy" width="${b.w}" height="${b.h}"></a><figcaption class="jp">${E(b.label || "")}</figcaption></figure>`).join("")}</div>`; }).join("")}</div></section>`);
+  else if (w.tiles && Parts.has(w.bannerSets)) wide.push(`<section class="${cls()}"><div class="tiles ${w.tiles}">${w.bannerSets.map(set => set.items.length === 1
+      ? `<div class="tile">${tileA(set.items[0], set.title)}</div>`
+      : `<div class="tile multi">${set.items.map(b => tileA(b, set.title + " " + (b.label || ""))).join("")}</div>`).join("")}</div></section>`);
+  else if (Parts.has(w.bannerSets)) wide.push(`<div class="setgrid">${w.bannerSets.map(set => {
+    const k = setK;
+    return `<section class="block-wide"><p class="label">${E(set.title)}</p>${set.note ? `<p class="note-line jp">${E(set.note)}</p>` : ""}<div class="sizes">${bannerImgs(set.items, k)}</div></section>`; }).join("")}</div>`);
+  if (Parts.has(w.youtube)) w.youtube.forEach(y => wide.push(`<section class="${ytOnly && !wide.length ? "" : "block-wide"}"><p class="label">YouTube</p>
+     <button type="button" class="yt" data-yt="${y.id}" aria-label="YouTubeの動画を再生：${E(y.title)}"><img src="https://i.ytimg.com/vi/${y.id}/maxresdefault.jpg" alt="" onerror="this.remove()"><span class="playmark" aria-hidden="true"></span></button>
+     <div class="yt-cap jp"><span>${E(y.title)}</span><a href="https://www.youtube.com/watch?v=${y.id}" target="_blank" rel="noopener">YouTubeで見る<span aria-hidden="true"> ↗</span></a></div></section>`));
+  if (w.shorts && Parts.has(w.shorts.items)) wide.push(`<section class="block-wide"><p class="label">リール用ショート版（${w.shorts.items.length}本）</p>
+     ${w.shorts.note ? `<p class="note-line jp">${E(w.shorts.note)}</p>` : ""}
+     <div class="shorts">${w.shorts.items.map((r, i) => `<div><div class="reel">${Parts.video(r)}</div><button class="btn" style="margin-top:10px" data-sound=".shorts > div:nth-child(${i + 1}) video" aria-pressed="false">音声をオン</button></div>`).join("")}</div></section>`);
+  if (w.steps && Parts.has(w.steps.items)) wide.push(`<section class="${cls()} steps2"><p class="label">${E(w.steps.title || "制作の流れ")}</p>${w.steps.note ? `<p class="note-line jp">${E(w.steps.note)}</p>` : ""}
+     <ol class="flow jp">${w.steps.items.map(i => `<li><figure><span class="ba-tag">${E(i.tag)}</span>${i.video ? `<video src="${i.video}" poster="${i.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="${E(i.tag)}"></video>` : `<img src="${i.src}" alt="${E(i.tag)}">`}</figure><p>${E(i.cap)}</p></li>`).join("")}</ol></section>`);
+  // アプリの操作の録画（LOOKBOOK CODE BUILDER など）
+  if (w.demos && Parts.has(w.demos.items)) wide.push(`<section class="${cls()}"><p class="label">${E(w.demos.title)}</p><div class="demos">${w.demos.items.map(d => `<figure><video src="${d.src}" poster="${d.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="${E(d.cap)}"></video><figcaption class="jp">${E(d.cap)}</figcaption></figure>`).join("")}</div></section>`);
+  if (w.shots && Parts.has(w.shots.items)) wide.push(`<section class="${cls()}"><p class="label">${E(w.shots.title)}</p>${w.shots.note ? `<p class="note-line jp">${E(w.shots.note)}</p>` : ""}
+     <div class="shots">${w.shots.items.map(i => `<figure><img src="${i.src}" alt="${E(i.cap)}" loading="lazy"><figcaption class="jp">${E(i.cap)}</figcaption></figure>`).join("")}</div></section>`);
+  if (Parts.has(w.pairs)) w.pairs.filter(pr => !pr.afterSite).forEach(pr => wide.push(pairHTML(pr, cls())));
+  if (w.site) wide.push(siteHTML(w.site));
+  if (Parts.has(w.pairs)) w.pairs.filter(pr => pr.afterSite).forEach(pr => wide.push(pairHTML(pr, cls())));
+  return `${media.length ? `<div class="media-row">${media.join("")}</div>` : ""}${wide.join("")}`;
+}
+function pairMedia(m) {
+  const tg = m.tag ? `<span class="ba-tag">${E(m.tag)}</span>` : "";
+  return `<figure>${tg}${m.video ? `<video src="${m.video}" poster="${m.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="${E(m.tag || "動画")}"></video>` : `<img src="${m.src}" alt="${E(m.tag || "")}" loading="lazy">`}${m.cap ? `<figcaption class="jp">${E(m.cap)}</figcaption>` : ""}</figure>`;
+}
+function pairHTML(pr, c) {
+  const body = pr.single ? `<div class="pair-one"><a href="${pr.single}" data-lb aria-label="${E(pr.title)}（拡大して見る）"><img src="${pr.single}" alt="${E(pr.title)}" loading="lazy"></a></div>`
+    : `<div class="linkp"><div class="lp-l">${pairMedia(pr.left)}</div>
+       <div class="lp-mid" aria-hidden="true"><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M4 20 H108" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M104 12 L116 20 L104 28" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="6" cy="20" r="5" fill="currentColor"/></svg></div>
+       <div class="lp-r">${pairMedia(pr.right)}</div></div>`;
+  return `<section class="${c} pairsec"><p class="label">${E(pr.title)}</p>${body}${pr.note ? `<p class="pair-note jp"><b class="pn">POINT</b>${E(pr.note)}</p>` : ""}</section>`;
+}
+function siteMedia(m) {
+  const tag = t => `<span class="ba-tag">${t}</span>`;
+  if (m.type === "compare") return `<div class="cmp-tags">${tag("← 改修前")}<span class="ba-tag r">改修後 →</span></div><div class="cmp" style="--p:50%">
+      <img src="${m.after}" alt="改修後"><div class="cmp-before"><img src="${m.before}" alt="改修前"></div>
+      <span class="cmp-line" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="改修前と改修後の境目を動かす"></div>
+      <p class="hint-line jp">左右にドラッグして見比べられます</p>`;
+  if (m.type === "scrollpair") return `<div class="spair" data-sync><figure>${tag("改修前")}<div class="full-scroll" tabindex="0" role="region" aria-label="改修前のページ全体"><img src="${m.before}" alt="改修前"></div></figure><figure>${tag("改修後")}<div class="full-scroll" tabindex="0" role="region" aria-label="改修後のページ全体"><img src="${m.after}" alt="改修後"></div></figure></div>
+      <p class="hint-line jp">${m.cap ? E(m.cap) + "。" : ""}左右が連動してスクロールします</p>`;
+  if (m.type === "flow") return `<ol class="flow jp">${m.items.map(i => `<li><figure>${tag(i.tag)}<img src="${i.src}" alt=""></figure><p>${E(i.cap)}</p></li>`).join("")}</ol>`;
+  if (m.type === "pair") return `<div class="pair ${m.narrow ? "narrow" : ""} ${m.stack ? "stack" : ""}"><figure>${tag("改修前")}<img src="${m.before}" alt="改修前"></figure><figure>${tag("改修後")}<img src="${m.after}" alt="改修後"></figure></div>`;
+  if (m.type === "gallery") return `<div class="gal"><div class="seg" role="group" aria-label="メニューを切り替える">${m.items.map((i, k) => `<button type="button" data-gal="${k}" aria-pressed="${!k}">${E(i.cap)}</button>`).join("")}</div>
+      <figure>${tag("改修後")}${m.items.map((i, k) => `<img src="${i.src}" alt="${E(i.cap)}のメニュー" ${k ? "hidden" : ""}>`).join("")}</figure></div>`;
+  if (m.type === "tabs") return `<div class="tabs"><div class="seg" role="group" aria-label="項目を切り替える">${m.items.map((i, k) => `<button type="button" data-tab="${k}" aria-pressed="${!k}">${E(i.label)}</button>`).join("")}</div>
+      ${m.items.map((i, k) => `<div class="tab-pane" ${k ? "hidden" : ""}><div class="tab-media">${tag("改修後")}${i.kind === "video" ? `<video src="${i.src}" poster="${i.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="${E(i.label)}の動作"></video>` : `<img src="${i.src}" alt="${E(i.label)}">`}</div><p class="jp">${E(i.note)}</p></div>`).join("")}</div>`;
+  if (m.type === "video") return `<div class="vid ${m.narrow ? "narrow" : ""}">${tag("改修後")}<video src="${m.src}" poster="${m.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="動画バナー"></video></div>`;
+  return `<figure class="one">${tag("改修後")}<img src="${m.src}" alt=""></figure>`;
+}
+function siteHTML(site) {
+  const ptsOf = list => list.map(p => `<article class="pt">
+      <div class="pt-text"><h3 class="jp">${E(p.title)}</h3>
+        ${p.issue ? `<p class="jp"><b>課題</b>${E(p.issue)}</p>` : ""}<p class="jp"><b>施策</b>${E(p.action)}</p>${Parts.has(p.bullets) ? `<ul class="process jp" style="margin-top:12px">${p.bullets.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : ""}</div>
+      <div class="pt-media">${siteMedia(p.media)}</div></article>`).join("");
+  const [tb, ta] = site.tags || ["改修前", "改修後"];
+  const full = site.full ? `<section class="block-wide"><p class="label">${E(site.fullLabel || "サイトTOPデザイン、仕様改修")}</p>
+      <div class="vbar" style="margin-bottom:12px"><div class="seg" role="group" aria-label="表示の切り替え"><button type="button" data-full="pc" aria-pressed="true">PC</button><button type="button" data-full="sp" aria-pressed="false">SP</button></div><span class="hint-line jp" style="margin:0">左右が連動してスクロールします</span></div>
+      <div class="full" data-full-wrap><div class="full-col"><span class="ba-tag">${tb}</span><div class="full-scroll" tabindex="0" role="region" aria-label="改修前のページ全体"><img data-full-img="before" src="${site.full.pc.before}" alt="改修前のトップページ全体"></div></div>
+      <div class="full-col"><span class="ba-tag">${ta}</span><div class="full-scroll" tabindex="0" role="region" aria-label="改修後のページ全体"><img data-full-img="after" src="${site.full.pc.after}" alt="改修後のトップページ全体"></div></div></div></section>` : "";
+  const extra = (site.extra || []).map(x => `<section class="block-wide site"><p class="label jp">${E(x.label)}</p>${ptsOf(x.points)}</section>`).join("");
+  return `${full}${Parts.has(site.points) ? `<section class="block-wide site"><p class="label">変更ポイント（サイトTOP）</p>${ptsOf(site.points)}</section>` : ""}${extra}${site.more ? `<p class="more-line jp" style="margin-top:32px">${E(site.more)}</p>` : ""}`;
+}
+function bindWorks(root, w) {
+  Parts.bindSound(root);
+  if (!CAN_EMBED) root.querySelectorAll("[data-yt]").forEach(b => {
+    const l = document.createElement("a"); l.className = "yt"; l.href = `https://www.youtube.com/watch?v=${b.dataset.yt}`;
+    l.target = "_blank"; l.rel = "noopener"; l.setAttribute("aria-label", b.getAttribute("aria-label") + "（YouTubeで開く）"); l.innerHTML = b.innerHTML; b.replaceWith(l);
+  });
+  root.querySelectorAll("button[data-yt]").forEach(b => b.onclick = () => {
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="YouTube動画" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  root.querySelectorAll(".viewer").forEach(setupViewer);
+  root.querySelectorAll(".full-scroll").forEach(peekBox);
+  if (w.site) bindSite(root, w.site);
+}
+// 中をスクロールできる枠：画面に入ったら少し下がって戻り、スクロールできることを伝える（修正点シート #8）
+function peekBox(el) {
+  // 左右が連動する比較の枠は、左の枠だけ動かす（右は連動で付いてくる。両方動かすと途中でずれる）
+  const pairWrap = el.closest("[data-full-wrap],[data-sync]"); if (pairWrap && pairWrap.querySelector(".full-scroll") !== el) return;
+  if (reduce || el.dataset.peek) return; el.dataset.peek = "1"; let touched = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => el.addEventListener(ev, () => touched = true, { passive: true }));
+  const io = new IntersectionObserver(async es => { if (!es[0].isIntersecting) return; io.disconnect();
+    // 中の画像がまだ読み込み前なら、読み込みを待ってから動かす（直リンクで開いたとき）
+    const im = el.querySelector("img"); if (im && !im.complete) await new Promise(r => { im.addEventListener("load", r, { once: true }); im.addEventListener("error", r, { once: true }); });
+    const dist = Math.min(el.clientHeight * .6, el.scrollHeight - el.clientHeight); if (dist < 40 || touched) return;
+    await tween({ dur: 1.2, ease: Ease.p2io, step: v => { if (!touched) el.scrollTop = dist * v; } });
+    await new Promise(r => setTimeout(r, 300));
+    await tween({ dur: 1, ease: Ease.p2io, step: v => { if (!touched) el.scrollTop = dist * (1 - v); } });
+  }, { root: box, threshold: .6 });
+  io.observe(el);
+}
+function bindSite(root, site) {
+  root.querySelectorAll(".tabs").forEach(t => t.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => {
+    t.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+    t.querySelectorAll(".tab-pane").forEach((p, k) => { p.hidden = k !== +btn.dataset.tab; const v = p.querySelector("video"); if (v) { if (p.hidden) v.pause(); else { v.currentTime = 0; v.play().catch(() => {}); } } });
+  }));
+  root.querySelectorAll(".gal").forEach(g => g.querySelectorAll("[data-gal]").forEach(btn => btn.onclick = () => {
+    g.querySelectorAll("[data-gal]").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+    g.querySelectorAll("figure img").forEach((im, k) => im.hidden = k !== +btn.dataset.gal);
+  }));
+  root.querySelectorAll(".cmp").forEach(c => { const i = c.querySelector("input"); i.oninput = () => c.style.setProperty("--p", i.value + "%"); });
+  const sync = cols => { let lock = false; cols.forEach((c, i) => c.addEventListener("scroll", () => {
+      if (lock) return; lock = true; const o = cols[1 - i];
+      o.scrollTop = c.scrollTop / Math.max(1, c.scrollHeight - c.clientHeight) * (o.scrollHeight - o.clientHeight);
+      requestAnimationFrame(() => lock = false); }, { passive: true })); };
+  root.querySelectorAll("[data-sync]").forEach(w => sync([...w.querySelectorAll(".full-scroll")]));
+  const wrap = root.querySelector("[data-full-wrap]"); if (!wrap) return;
+  const cols = [...wrap.querySelectorAll(".full-scroll")]; sync(cols);
+  root.querySelectorAll("[data-full]").forEach(b => b.onclick = () => {
+    const d = b.dataset.full; root.querySelectorAll("[data-full]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    wrap.classList.toggle("sp", d === "sp");
+    root.querySelector("[data-full-img=before]").src = site.full[d].before; root.querySelector("[data-full-img=after]").src = site.full[d].after;
+    cols.forEach(c => c.scrollTop = 0);
+  });
+}
+function render(w) {
+  const facts = [], cl = clientOf(w), f = FEAT[w.id];
+  if (w.desc) facts.push(`<section class="f-desc"><p class="label">概要</p><p class="jp">${E(w.desc)}</p></section>`);
+  if (Parts.has(w.role)) facts.push(`<section><p class="label">担当範囲</p><ul class="role jp">${w.role.map(r => `<li>${E(r)}</li>`).join("")}</ul></section>`);
+  if (Parts.has(w.tools)) facts.push(`<section><p class="label">使用ツール</p><ul class="role">${w.tools.map(t => `<li>${E(t)}</li>`).join("")}</ul></section>`);
+  const stats = (V4.stats[w.id] || w.stats || []).filter(x => !HIDE_STATS.includes(x.label)).map(x => ({ ...x, label: V4.statLabel[x.label] || x.label })), results = resultsOf(w);
+  if (results.length && !stats.length) facts.push(`<section><p class="label">成果</p><p class="jp">${results.map(E).join("<br>")}</p></section>`);
+  if (Parts.has(w.process)) facts.push(`<section class="f-desc"><p class="label">制作のポイント</p><ul class="process jp">${w.process.map(p => `<li>${E(p)}</li>`).join("")}</ul></section>`);
+  const eds = Parts.has(w.editions) ? w.editions : null;
+  // SIZE VISUALIZER は Description Studio と同じ枠で見せる（brief）。次の案件：主役は 1→7、ほかは一覧の並び順
+  const pw = f && f.pair ? WORKS.find(x => x.id === f.pair) : null;
+  const vr = V4.variants[w.id] || null;   // 福BOX 2026：A案（採用）の下に B案
+  const seq = [...V4.featured.map(x => x.id), ...LIST.filter(x => !FEAT[x.id]).map(x => x.id)], nx = WORKS.find(x => x.id === seq[(seq.indexOf(w.id) + 1) % seq.length]) || WORKS[0];
+  box.innerHTML =`<div class="bar"><span class="label">${f ? E(f.kind) : w.categories.map(c => CAT_JA[c] || c).join("・")}</span><button type="button" class="btn" id="closeCase">閉じる</button></div>
+  <div class="case-in">
+    <h1 id="caseTitle">${E(f ? f.en : titleOf(w))}</h1>
+    <div class="meta" lang="en">${cl ? `<span>Client<b lang="ja">${E(cl)}</b></span>` : ""}${w.year ? `<span>Year<b>${E(w.year)}</b></span>` : ""}${f ? `<span>Title<b lang="ja">${E(titleOf(w))}</b></span>` : ""}</div>
+    ${leadHTML(w)}
+    ${stats.length ? `<div class="stats ${stats.length <= 3 ? "few" : ""}" style="--n:${stats.length}">${stats.map(x => `<div><b>${E(x.value)}</b><span class="jp">${E(x.label)}</span></div>`).join("")}</div>
+      ${results.length ? `<p class="stat-note jp">${results.map(E).join("<br>")}</p>` : ""}` : ""}
+    ${facts.length ? `<div class="facts">${facts.join("")}</div>` : ""}
+    ${eds ? `<div class="years" role="tablist" aria-label="年を切り替える">${eds.map((e, i) => `<button type="button" role="tab" id="yt-${e.year}" aria-selected="${!i}" aria-controls="works-area" data-ed="${i}">${E(e.year)}</button>`).join("")}</div>` : ""}
+    <div id="works-area" ${eds ? `role="tabpanel"` : ""}></div>
+    ${vr ? vr.items.map((it, k) => { const vw2 = WORKS.find(x => x.id === it.id); return vw2 ? `<section class="variant block-wide" aria-label="${E(it.label)}"><div data-variant="${k}"></div>${vw2.desc ? `<p class="jp note-line" style="margin-top:var(--s4)">${E(vw2.desc)}</p>` : ""}</section>` : ""; }).join("") : ""}
+    ${pw ? `<section class="pairwork" aria-labelledby="pwTitle"><p class="label">連携するアプリ</p><h2 id="pwTitle" lang="en">${E(titleOf(pw))}</h2>${pw.desc ? `<p class="jp" style="max-width:38em;margin-bottom:var(--s7)">${E(pw.desc)}</p>` : ""}<div id="pw-area"></div></section>` : ""}
+    <nav class="next" aria-label="次の案件"><a href="#work/${nx.id}" data-next="${nx.id}"><span class="label">次の案件</span><b>${E(FEAT[nx.id] ? FEAT[nx.id].en : titleOf(nx))}</b></a><button type="button" class="btn" id="closeCase2">一覧に戻る</button></nav>
+  </div>`;
+  $("#closeCase").onclick = $("#closeCase2").onclick = () => Router.close();
+  box.querySelector("[data-next]").onclick = e => { e.preventDefault(); history.replaceState(null, "", "#work/" + nx.id); dispatchEvent(new HashChangeEvent("hashchange")); };
+  if (pw) { const pa = $("#pw-area"); pa.innerHTML = worksHTML(pw); Parts.bindSound(pa); }
+  if (vr) vr.items.forEach((it, k) => { const vw2 = WORKS.find(x => x.id === it.id), el = box.querySelector(`[data-variant="${k}"]`); if (!vw2 || !el) return; const y = { ...vw2, lp: { ...vw2.lp, label: "LP — " + it.label } }; el.innerHTML = worksHTML(y); bindWorks(el, y); });
+  const area = $("#works-area");
+  const show = i => {
+    let x = eds ? { ...w, ...eds[i], lp: eds[i].lp, editions: null } : w;
+    if (vr && x.lp) x = { ...x, lp: { ...x.lp, label: "LP — " + vr.main } };
+    Parts.stopMedia(area); clearTimeout(hintTimer);
+    area.innerHTML = worksHTML(x); bindWorks(area, x); tameVideos(area);
+    if (eds) area.setAttribute("aria-labelledby", "yt-" + eds[i].year);
+  };
+  // 年のタブ：左右の矢印キーでも移れる（WAI-ARIA のタブの作法）
+  if (eds) box.querySelector(".years").addEventListener("keydown", e => { if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; const bs = [...box.querySelectorAll("[data-ed]")], i = bs.indexOf(document.activeElement); if (i < 0) return; const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); e.preventDefault(); });
+  if (eds) box.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => {
+    box.querySelectorAll("[data-ed]").forEach(t => t.setAttribute("aria-selected", String(t === b)));
+    show(+b.dataset.ed);
+  });
+  show(0);
+  tameVideos(box); Parts.bindSound(box);   // 先頭の動画の「音声をオン」も効くように
+}
+// 案件ページの動画：reduced-motion では自動再生しない（コントロールを出す）。それ以外は押すと一時停止／再生（WCAG 2.2.2）
+function tameVideos(root) {
+  root.querySelectorAll("video").forEach(v => { if (v.dataset.tamed) return; v.dataset.tamed = "1";
+    if (reduce) { v.autoplay = false; v.removeAttribute("autoplay"); v.pause(); v.controls = true; return; }
+    v.dataset.tap = ""; v.title = "押すと一時停止／再生";
+    v.addEventListener("click", () => v.paused ? v.play().catch(() => {}) : v.pause());
+  });
+}
+let hintTimer = null;
+function setupViewer(vw) {
+  const scr = vw.querySelector(".screen"), fr = vw.querySelector(".lpframe"), hint = vw.querySelector(".hint");
+  fetch(fr.getAttribute("src"), { method: "HEAD" }).then(r => { if (!r.ok) throw 0; }).catch(() => {
+    const b = vw.closest(".block"); if (!b) return;
+    b.classList.add("static");
+    b.innerHTML = `<p class="label">LP</p><img src="${vw.dataset.img}" alt=""><a class="btn" style="margin-top:12px" href="${vw.dataset.url}" target="_blank" rel="noopener">ページを見る<span aria-hidden="true"> ↗</span></a>`;
+  });
+  let dev = "sp", userTouched = false;
+  const fit = () => { const W = DEV[dev].w, k = scr.clientWidth / W;
+    fr.style.width = W + "px"; fr.style.height = (scr.clientHeight / k) + "px"; fr.style.transform = `scale(${k})`; };
+  new ResizeObserver(fit).observe(scr); fit();
+  const win = () => { try { return fr.contentWindow; } catch (e) { return null; } };
+  const stopHint = () => { userTouched = true; hint.classList.remove("on"); };
+  fr.addEventListener("load", () => { const d = win()?.document; if (!d) return;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => d.addEventListener(ev, stopHint, { passive: true })); });
+  vw.querySelectorAll("[data-dev]").forEach(b => b.onclick = () => {
+    dev = b.dataset.dev; vw.classList.toggle("pc", dev === "pc");
+    vw.querySelectorAll("[data-dev]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    vw.querySelector(".vlabel").textContent = DEV[dev].label;
+    const t0 = performance.now(); (function f() { fit(); if (performance.now() - t0 < 700) requestAnimationFrame(f); })();
+    userTouched = false; clearTimeout(hintTimer); hintTimer = setTimeout(peek, 750);
+  });
+  async function peek() {
+    const w = win(); if (!w || userTouched || reduce) return;
+    const dist = Math.min(w.innerHeight * .9, (w.document.documentElement.scrollHeight - w.innerHeight));
+    if (dist < 40) return;
+    hint.classList.add("on");
+    await tween({ dur: 1.4, ease: Ease.p2io, step: v => { if (!userTouched) w.scrollTo(0, dist * v); } });
+    await new Promise(r => setTimeout(r, 350));
+    await tween({ dur: 1.1, ease: Ease.p2io, step: v => { if (!userTouched) w.scrollTo(0, dist * (1 - v)); } });
+    setTimeout(() => hint.classList.remove("on"), 600);
+  }
+  // 枠が画面に入ってから（読み込みも済んでから）少し下がって戻る。どのビューアでも同じ（修正点シート #8）
+  let seen = false, loaded = fr.contentDocument?.readyState === "complete";
+  const go = () => { if (seen && loaded) { clearTimeout(vw._t); vw._t = setTimeout(peek, 400); } };
+  fr.addEventListener("load", () => { loaded = true; go(); }, { once: true });
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen = true; io.disconnect(); go(); } }, { root: box, threshold: .55 });
+  io.observe(scr);
+}
+// 案件ページの中だけで Tab が回るようにする（フォーカスの閉じ込め）
+box.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const f = [...box.querySelectorAll('a[href],button:not([disabled]),input,iframe,[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+  if (!f.length) return; const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* ---------- 画像の拡大表示（前は別タブで開いていた。ユーザー指示 2026-12-04） ---------- */
+const lb = $("#lb"), lbImg = lb.querySelector("img");
+function openLB(src, alt) {
+  lbImg.src = src; lbImg.alt = alt || ""; lbImg.style.transform = lbImg.style.opacity = "";
+  lb.classList.remove("in"); lb.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add("in")));
+}
+function closeLB() { if (lb.open) { lb.classList.remove("in"); lb.close(); } }
+box.addEventListener("click", e => { const a = e.target.closest("a[data-lb]"); if (!a) return; e.preventDefault(); openLB(a.getAttribute("href"), a.querySelector("img")?.alt || a.getAttribute("aria-label")); });
+lb.querySelector(".lb-x").onclick = closeLB;
+{ // 下へスワイプで閉じる。画像は指に付いてきて、少し薄くなる
+  let y0 = null, dy = 0, moved = false;
+  const end = () => { if (y0 === null) return; y0 = null; lbImg.style.transition = "";
+    if (dy > 90) closeLB(); else lbImg.style.transform = lbImg.style.opacity = ""; };
+  lb.addEventListener("pointerdown", e => { if (e.target.closest(".lb-x")) return; y0 = e.clientY; dy = 0; moved = false; });
+  lb.addEventListener("pointermove", e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); if (dy > 8) { moved = true; lbImg.style.transition = "none"; lbImg.style.transform = `translateY(${dy}px)`; lbImg.style.opacity = String(1 - Math.min(dy / 500, .5)); } });
+  lb.addEventListener("pointerup", end); lb.addEventListener("pointercancel", end);
+  // 枠の外（画像以外）をタップしたら閉じる。スワイプのあとの click は無視する
+  lb.addEventListener("click", e => { if (moved) { moved = false; return; } if (e.target.closest(".lb-x")) return;
+    // 画像の箱の中でも、絵が描かれていない透明な余白（縦長を大きく出したときの左右など）は「枠の外」として閉じる
+    const r = lbImg.getBoundingClientRect(), k = Math.min(r.width / (lbImg.naturalWidth || 1), r.height / (lbImg.naturalHeight || 1));
+    const w = lbImg.naturalWidth * k, h = lbImg.naturalHeight * k, x0 = r.left + (r.width - w) / 2, y0 = r.top + (r.height - h) / 2;
+    const onPic = e.target === lbImg && e.clientX >= x0 && e.clientX <= x0 + w && e.clientY >= y0 && e.clientY <= y0 + h;
+    if (!onPic) closeLB(); });
+}
+
+/* ---------- 起動：オープニングが終わってから、案件ページの直リンク（#work/<id>）を開く ---------- */
+let lastFocus = null;
+const BG = () => [...document.querySelectorAll("body > header, body > main, body > footer, .cmp-link, a.sr")];
+Opening.run(() => {
+  enableTitlePop(); startWallDrift();
+  Router.init({
+    open(w, o) {
+      if (!box.contains(document.activeElement)) lastFocus = document.activeElement;   // 「次の案件」で移ったときは、最初に開いたカードを覚えたまま
+      render(w); BG().forEach(el => el.inert = true);   // 背面は読み上げでも触れないように
+      box.style.setProperty("--x", (o ? o.x : innerWidth / 2) + "px"); box.style.setProperty("--y", (o ? o.y : innerHeight / 2) + "px");
+      box.scrollTop = 0; requestAnimationFrame(() => box.classList.add("open")); document.body.style.overflow = "hidden"; document.body.classList.add("case-open");
+      setTimeout(() => $("#closeCase")?.focus({ preventScroll: true }), 50);
+    },
+    close() { closeLB(); clearTimeout(hintTimer); BG().forEach(el => el.inert = false); box.classList.remove("open"); Parts.stopMedia(box); document.body.style.overflow = ""; document.body.classList.remove("case-open");
+      lastFocus?.focus?.({ preventScroll: true }); setTimeout(() => { if (!box.classList.contains("open")) box.innerHTML = ""; }, 900); },
+  });
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !lb.open && box.classList.contains("open")) Router.close(); });
+// ブラウザの戻る・トラックパッドのスワイプで戻ったとき：hashchange が来ない場合があるので、popstate でも案件ページの開閉を合わせる（修正点シート No.12）
+addEventListener("popstate", () => dispatchEvent(new HashChangeEvent("hashchange")));
+// 表示中に「動きを減らす」へ切り替えたら、動いている動画を止める（DESIGN §4：matchMedia の変化も追う）
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", e => { if (e.matches) document.querySelectorAll("video").forEach(v => v.pause()); });
+</script>
 </body>
 </html>
