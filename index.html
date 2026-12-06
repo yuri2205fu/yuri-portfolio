@@ -49,7 +49,8 @@ a.sr:focus{z-index:70;left:var(--s3);top:var(--s3);width:auto;height:auto;clip-p
 
 /* ナビ：地の色の帯を持つ（v3 の透明をやめた） */
 .nav{position:fixed;inset:0 0 auto;z-index:30;height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;padding:0 var(--gutter);background:var(--bg);border-bottom:var(--rule-w) solid var(--rule)}
-.nav .brand{font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em;display:flex;align-items:center;min-height:44px}
+.nav .brand{font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em;display:flex;align-items:center;min-height:44px;min-width:44px}
+.nav .brand img{display:block;width:32px;height:32px;margin-left:-4px}   /* 名前の文字の代わりにファビコンと同じ「Y.」のマーク（ユーザー決定 2026-12-07）。地と同じベージュの角は見えず、Y と赤い点だけが見える */
 .nav nav{display:flex;gap:var(--s5)}
 .nav nav a{display:flex;align-items:center;min-height:44px;font:500 var(--fs-s)/1 var(--display);letter-spacing:.02em}
 .nav a:hover,.row a:hover .t,.yt-cap a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:var(--rule-w);text-underline-offset:.3em}   /* 小さい文字の赤は 3.11:1 で読めないので、色ではなく赤い下線で示す */
@@ -429,7 +430,7 @@ body.op-on{overflow:hidden}
 </head>
 <body>
 <a class="sr" href="#works">作品へ移動</a>
-<header class="nav"><a class="brand" href="#top">Yuri Fujimoto</a><nav aria-label="ページ内"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header class="nav"><a class="brand" href="#top" aria-label="Yuri Fujimoto（トップへ）"><img src="shared/favicon.svg" alt="" width="32" height="32"></a><nav aria-label="ページ内"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
 <main id="top">
   <section class="hero" aria-label="トップ">
