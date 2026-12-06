@@ -324,6 +324,9 @@ body.op-on{overflow:hidden}
 @media (max-width:767px){.icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}}
 .shots figure{margin:0}.shots img{display:block;width:100%;background:#fff}
 .shots figcaption{font-size:var(--fs-xs);color:var(--ink-2);margin-top:var(--s2);text-align:center}
+/* 1 枚だけのとき（PC の画面など横長）は、上の操作動画と同じ大きさにそろえる（ユーザー指示 2026-12-06） */
+.shots.one{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5);max-width:none}
+.shots.one img{outline:1px solid var(--rule)}.shots.one figcaption{font-size:var(--fs-s);line-height:1.7;text-align:left}
 .more-line{font-size:var(--fs-s);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:var(--s5)}
 .full{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}.full.sp{max-width:640px}.full-col{position:relative}
 .full-scroll{height:min(72vh,720px);overflow-y:auto;background:#fff;border:1px solid var(--rule)}
@@ -391,7 +394,7 @@ body.op-on{overflow:hidden}
   .shorts{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
   .tab-pane{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;gap:var(--s3)}.flow li+li::before{content:"↓";position:static;display:block;text-align:center;margin-bottom:6px}
-  .linkp{grid-template-columns:1fr}.lp-mid{transform:rotate(90deg);width:70px;margin:6px auto}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .linkp{grid-template-columns:1fr}.lp-mid{transform:rotate(90deg);width:70px;margin:6px auto}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots.one{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .band,.band h3,.band .side,.band::before,.band::after{transition:none!important;clip-path:none!important;opacity:1!important;transform:none!important}
@@ -702,7 +705,7 @@ function worksHTML(w) {
   // アプリの操作の録画（LOOKBOOK CODE BUILDER など）
   if (w.demos && Parts.has(w.demos.items)) wide.push(`<section class="${cls()}"><p class="label">${E(w.demos.title)}</p><div class="demos">${w.demos.items.map(d => `<figure><video src="${d.src}" poster="${d.poster || ""}" muted loop playsinline autoplay preload="metadata" aria-label="${E(d.cap)}"></video><figcaption class="jp">${E(d.cap)}</figcaption></figure>`).join("")}</div></section>`);
   if (w.shots && Parts.has(w.shots.items)) wide.push(`<section class="${cls()}"><p class="label">${E(w.shots.title)}</p>${w.shots.note ? `<p class="note-line jp">${E(w.shots.note)}</p>` : ""}
-     <div class="shots">${w.shots.items.map(i => `<figure><img src="${i.src}" alt="${E(i.cap)}" loading="lazy"><figcaption class="jp">${E(i.cap)}</figcaption></figure>`).join("")}</div></section>`);
+     <div class="shots${w.shots.items.length === 1 ? " one" : ""}">${w.shots.items.map(i => `<figure><a href="${i.src}" data-lb aria-label="${E(i.cap)}（拡大して見る）"><img src="${i.src}" alt="${E(i.cap)}" loading="lazy"></a><figcaption class="jp">${E(i.cap)}</figcaption></figure>`).join("")}</div></section>`);
   if (Parts.has(w.pairs)) w.pairs.filter(pr => !pr.afterSite).forEach(pr => wide.push(pairHTML(pr, cls())));
   if (w.site) wide.push(siteHTML(w.site));
   if (Parts.has(w.pairs)) w.pairs.filter(pr => pr.afterSite).forEach(pr => wide.push(pairHTML(pr, cls())));
