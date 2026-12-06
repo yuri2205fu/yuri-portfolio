@@ -205,6 +205,14 @@ body.op-on{overflow:hidden}
 .op-skip{position:fixed;right:var(--s6);top:var(--s6);z-index:60;font:500 var(--fs-s)/1 var(--display);background:var(--bg);color:var(--ink);border:var(--rule-w) solid var(--ink);border-radius:999px;min-height:44px;padding:0 var(--s5);cursor:pointer}
 .op-skip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}   /* 暗い場面でも見える枠 */
 .cmp-tags{display:flex;justify-content:space-between}
+/* 棚の下のバー（SP だけ。ユーザー指示 2026-12-07）：下地は罫線色の薄い線、つまみは --ink-2。iOS のスクロールバーの代わりに常に見せる */
+.sbar{display:none}
+@media (max-width:767px){
+  .row{scrollbar-width:none;padding-bottom:var(--s5)}.row::-webkit-scrollbar{display:none}
+  .sbar{display:block;height:3px;margin:0 var(--gutter) var(--s6);background:color-mix(in srgb,var(--rule) 14%,transparent);overflow:hidden}
+  .sbar[hidden]{display:none}
+  .sbar i{display:block;height:100%;background:var(--ink-2)}
+}
 .shelf.snap .row{scroll-snap-type:x mandatory}   /* カードが出そろってから吸着させる（読み込み直後に棚が横にずれないように） */
 @media (max-width:767px){.op-skip{right:var(--s4);top:var(--s7)}}
 
@@ -318,6 +326,9 @@ body.op-on{overflow:hidden}
 .adrow figcaption{margin-top:var(--s2);font:500 var(--fs-xs)/1.6 var(--jp);color:var(--ink-2)}
 /* スマホ：同じ高さのまま横にスクロール（次の 1 枚が端から見える） */
 @media (max-width:767px){.adrows{gap:var(--s6)}.adrow{max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}.adrow figure{flex:none;scroll-snap-align:start}.adrow img{height:220px;width:auto}}
+/* 広告バナー集の下のバー（SP だけ。棚と同じ見た目。2026-12-07）。PC では包みを無いものとして扱い、これまでの並びのまま */
+.adset{display:contents}
+@media (max-width:767px){.adset{display:block}.adrow{scrollbar-width:none}.adrow::-webkit-scrollbar{display:none}.adset .sbar{margin:var(--s3) 0 0}}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
 .tiles.photo{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{aspect-ratio:1/1;background:color-mix(in srgb,var(--ink) 6%,var(--bg));display:flex;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s3);min-width:0}
@@ -552,6 +563,18 @@ function startWallDrift() {
     if (on) requestAnimationFrame(tick);
   }
 }
+// SP の横スクロールの下のバー（棚・広告バナー集で共通。2026-12-07）：見えている幅の割合をつまみの長さに、スクロール位置をつまみの位置にする
+function sbarSet(row, bar) {
+  if (!row || !bar) return;
+  const th = bar.firstElementChild, k = row.clientWidth / row.scrollWidth, max = row.scrollWidth - row.clientWidth;
+  bar.hidden = !(k < .999); th.style.width = (k * 100).toFixed(2) + "%";
+  th.style.transform = `translateX(${(max > 0 ? row.scrollLeft / max * (1 - k) / k * 100 : 0).toFixed(2)}%)`;
+}
+// 案件ページの広告バナー集：横スクロール・画像の読み込み・画面幅の変化のたびにバーを合わせる
+const adBar = r => sbarSet(r, r.nextElementSibling);
+document.addEventListener("scroll", e => { if (e.target.classList?.contains("adrow")) adBar(e.target); }, { capture: true, passive: true });
+document.addEventListener("load", e => { const r = e.target.closest?.(".adrow"); if (r) adBar(r); }, true);
+addEventListener("resize", () => document.querySelectorAll(".adrow").forEach(adBar));
 function enableTitlePop() {
   title.classList.add("free");
   if (reduce) return;
@@ -605,7 +628,7 @@ const SHELVES = [
         const big = f || s.key === "sa" || s.key === "mv";
         return `<li class="${big ? "f" : ""}" style="--i:${Math.min(i, 8)}"><a href="#work/${w.id}" data-id="${w.id}"><span class="m">${mediaOf(w, s.key)}</span>
         <span class="cap"><span class="meta">${E([cl, w.year].filter(Boolean).join("　")) || "&nbsp;"}</span>
-        <span class="t">${E(f ? f.en : cardTitle(titleOf(w), cl))}${VIEWALL.has(w.id) ? ` <span class="va" lang="en">View all →</span>` : ""}</span>${f ? `<span class="did jp">${E(f.did)}</span>` : ""}</span></a></li>`; }).join("")}</ul></section>`;
+        <span class="t">${E(f ? f.en : cardTitle(titleOf(w), cl))}${VIEWALL.has(w.id) ? ` <span class="va" lang="en">View all →</span>` : ""}</span>${f ? `<span class="did jp">${E(f.did)}</span>` : ""}</span></a></li>`; }).join("")}</ul><div class="sbar" aria-hidden="true"><i></i></div></section>`;
   }).join("");
   // カードを押すと、押した位置から円で案件ページを開く
   $("#shelves").addEventListener("click", e => { const a = e.target.closest("a[data-id]"); if (!a) return; e.preventDefault();
@@ -613,7 +636,10 @@ const SHELVES = [
   // 矢印で 1 画面分ずつ送る
   document.querySelectorAll(".shelf").forEach(sh => { const row = sh.querySelector(".row"), bs = sh.querySelectorAll(".arw button");
     // disabled にするとフォーカスが消えるので、aria-disabled で示す
-    const upd = () => { bs[0].setAttribute("aria-disabled", row.scrollLeft < 4); bs[1].setAttribute("aria-disabled", row.scrollLeft + row.clientWidth > row.scrollWidth - 4); };
+    // SP の棚の下のバー：見えている幅の割合をつまみの長さに、スクロール位置をつまみの位置にする（iOS のバーは色を変えられず、止まると消えるため。2026-12-07）
+    const bar = sh.querySelector(".sbar");
+    const upd = () => { bs[0].setAttribute("aria-disabled", row.scrollLeft < 4); bs[1].setAttribute("aria-disabled", row.scrollLeft + row.clientWidth > row.scrollWidth - 4);
+      sbarSet(row, bar); };
     bs.forEach(b => b.onclick = () => b.getAttribute("aria-disabled") !== "true" && row.scrollBy({ left: +b.dataset.dir * row.clientWidth * .8, behavior: reduce ? "auto" : "smooth" }));
     row.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd(); });
   // 棚が画面に入ったらカードを順に出す。動画は見えている間だけ再生
@@ -699,7 +725,7 @@ function worksHTML(w) {
   // 広告バナー集（tiles:"rows"）：1 組を 1 行に。正方形・横長・縦長を同じ高さでそろえ、組の見出しは出さない
   if (w.tiles === "rows" && Parts.has(w.bannerSets)) wide.push(`<section class="${cls()}"><div class="adrows" style="${(() => { const m = w.bannerSets.map(s => [s.items.reduce((a, b) => a + b.w / b.h, 0), s.items.length]).sort((a, b) => b[0] - a[0])[0]; return `--rm:${m[0].toFixed(3)};--cm:${m[1]}`; })()}">${w.bannerSets.map(set => {
     const r = set.items.reduce((s, b) => s + b.w / b.h, 0);
-    return `<div class="adrow" style="--r:${r.toFixed(3)};--c:${set.items.length}">${set.items.map(b => `<figure style="--f:${(b.w / b.h).toFixed(3)}"><a href="${b.src}" data-lb aria-label="${E(set.title + " " + (b.label || ""))}（拡大して見る）"><img src="${b.src}" alt="" loading="lazy" width="${b.w}" height="${b.h}"></a><figcaption class="jp">${E(b.label || "")}</figcaption></figure>`).join("")}</div>`; }).join("")}</div></section>`);
+    return `<div class="adset"><div class="adrow" style="--r:${r.toFixed(3)};--c:${set.items.length}">${set.items.map(b => `<figure style="--f:${(b.w / b.h).toFixed(3)}"><a href="${b.src}" data-lb aria-label="${E(set.title + " " + (b.label || ""))}（拡大して見る）"><img src="${b.src}" alt="" loading="lazy" width="${b.w}" height="${b.h}"></a><figcaption class="jp">${E(b.label || "")}</figcaption></figure>`).join("")}</div><div class="sbar" aria-hidden="true"><i></i></div></div>`; }).join("")}</div></section>`);
   else if (w.tiles && Parts.has(w.bannerSets)) wide.push(`<section class="${cls()}"><div class="tiles ${w.tiles}">${w.bannerSets.map(set => set.items.length === 1
       ? `<div class="tile">${tileA(set.items[0], set.title)}</div>`
       : `<div class="tile multi">${set.items.map(b => tileA(b, set.title + " " + (b.label || ""))).join("")}</div>`).join("")}</div></section>`);
@@ -956,7 +982,7 @@ Opening.run(() => {
   Router.init({
     open(w, o) {
       if (!box.contains(document.activeElement)) lastFocus = document.activeElement;   // 「次の案件」で移ったときは、最初に開いたカードを覚えたまま
-      render(w); BG().forEach(el => el.inert = true);   // 背面は読み上げでも触れないように
+      render(w); requestAnimationFrame(() => box.querySelectorAll(".adrow").forEach(adBar)); BG().forEach(el => el.inert = true);   // 背面は読み上げでも触れないように
       box.style.setProperty("--x", (o ? o.x : innerWidth / 2) + "px"); box.style.setProperty("--y", (o ? o.y : innerHeight / 2) + "px");
       box.scrollTop = 0; requestAnimationFrame(() => box.classList.add("open")); document.body.style.overflow = "hidden"; document.body.classList.add("case-open");
       setTimeout(() => $("#closeCase")?.focus({ preventScroll: true }), 50);
