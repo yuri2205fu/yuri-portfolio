@@ -64,6 +64,9 @@ a.sr:focus{z-index:70;left:var(--s3);top:var(--s3);width:auto;height:auto;clip-p
   .wall{width:112vw;right:-30vw;top:calc(var(--nav-h) - 6vh);gap:var(--s3)}
   .wall img:nth-child(n+13){display:none}
   .copy{bottom:var(--s7)}
+  /* 流れ始めたら（SP でも流す 2026-12-06）：全作品を出し、見出しの上で切って下端 48px をぼかす */
+  .wall.cols img{display:block}
+  .wclip{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(var(--ch) - 48px),transparent var(--ch));mask-image:linear-gradient(#000 calc(var(--ch) - 48px),transparent var(--ch))}
 }
 /* オープニング中：ヒーローの本物の壁と文字を幕の上に持ち上げて動かす */
 .hero.op .wall,.hero.op .copy{z-index:55}
@@ -497,9 +500,15 @@ title.innerHTML = `<span class="kl" aria-hidden="true">${chars("Creative")}</spa
 }
 // 文字に触れると縮んで弾んで戻る（v3 からの持ち味。オープニングのあとから有効）
 // 作品の壁：着地が済んだあと、壁の傾きに沿ってゆっくり上へ流れ続け、マウスに合わせて少しずれる（修正点シート No.14）。
-// 着地の位置を崩さないよう、流れは 0 から始める。768px 未満・reduced-motion では動かさない
+// 着地の位置を崩さないよう、流れは 0 から始める。reduced-motion では動かさない
+// SP（768px 未満）でも流す（ユーザー指示 2026-12-06）。ただし流れた作品が名前と見出しに重ならないよう、壁を見出しの少し上で切り、下端をぼかす
 function startWallDrift() {
-  const wall = $("#wall"); if (reduce || innerWidth < 768 || !wall) return;
+  const wall = $("#wall"); if (reduce || !wall) return;
+  if (innerWidth < 768) {
+    const clip = document.createElement("div"); clip.className = "wclip"; wall.before(clip); clip.appendChild(wall);
+    const fit = () => { const h = $(".copy").getBoundingClientRect().top - clip.getBoundingClientRect().top - 16; clip.style.setProperty("--ch", Math.max(0, h) + "px"); };
+    fit(); addEventListener("resize", fit, { passive: true });
+  }
   // 回転の中心を元の壁の中心に固定してから作品を足す（足すと高さが変わり、中心がずれて壁が横に飛ぶため）
   wall.style.transformOrigin = `50% ${wall.offsetHeight / 2}px`;
   // 列ごとに流れのリズムを変える（ユーザー指示 2026-12-04）。グリッドの 4 列をそのまま縦の列に組み替える（見た目の位置は変わらない）
@@ -515,7 +524,7 @@ function startWallDrift() {
   const SPEED = 26, DIR = [-1, 1, -1, 1];
   const off = [0, 0, 0, 0];
   let mx = 0, my = 0, sx = 0, sy = 0, last = performance.now(), t = 0, on = true;
-  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(tick); } }).observe(wall.parentElement);
   function tick(now) {
     const dt = Math.min((now - last) / 1000, .05); last = now; t += dt; sx += (mx - sx) * .06; sy += (my - sy) * .06;
